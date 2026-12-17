@@ -7,6 +7,7 @@ const siteUrl =
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  alternates: { canonical: "/" },
   title: `${PROFILE.name} | ${PROFILE.positioning}`,
   description: PROFILE.supportingParagraph,
   keywords: [

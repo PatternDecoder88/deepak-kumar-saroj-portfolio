@@ -16,7 +16,7 @@ export default function TrackRecordSection() {
           {/* Left Summary Column */}
           <div className="lg:col-span-4 lg:sticky lg:top-24">
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-teal-700 font-semibold mb-2">
-              02 · Track Record
+              05 · Track Record
             </p>
             <h2 className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-950 leading-[1.06]">
               Built fast.

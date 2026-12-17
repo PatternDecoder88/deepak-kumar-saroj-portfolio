@@ -9,6 +9,8 @@ const NAV_ITEMS = [
   { id: "hero", label: "Home" },
   { id: "projects", label: "Work" },
   { id: "ai-lab", label: "AI Lab" },
+  { id: "ecosystem", label: "Ecosystem" },
+  { id: "expertise", label: "Stack" },
   { id: "experience", label: "Experience" },
   { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
@@ -40,7 +42,6 @@ export default function Navbar() {
 
   return (
     <header className="fixed top-4 left-0 right-0 z-50 pointer-events-none px-4">
-      {/* Rich gradient scroll progress hairline */}
       {!prefersReducedMotion && (
         <motion.div
           style={{ scaleX: scrollYProgress }}
@@ -49,9 +50,8 @@ export default function Navbar() {
         />
       )}
 
-      {/* Centered Frosted Light-Glass Floating Nav Pill */}
       <div className="max-w-fit mx-auto pointer-events-auto">
-        <div className="glass-nav rounded-full px-2.5 py-1.5 flex items-center gap-2 sm:gap-3">
+        <div className="glass-nav rounded-full px-2.5 py-1.5 flex items-center gap-1.5 sm:gap-2.5">
           <a
             href="#hero"
             className="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-700 to-teal-600 text-white font-display font-bold text-xs tracking-wider flex items-center justify-center hover:scale-105 transition-transform shadow-sm shrink-0"
@@ -61,7 +61,7 @@ export default function Navbar() {
           </a>
 
           <nav
-            className="hidden md:flex items-center gap-0.5"
+            className="hidden lg:flex items-center gap-0.5"
             aria-label="Primary navigation"
           >
             {NAV_ITEMS.map((item) => {
@@ -70,7 +70,7 @@ export default function Navbar() {
                 <a
                   key={item.id}
                   href={`#${item.id}`}
-                  className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors ${
+                  className={`relative px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
                     active ? "text-indigo-800" : "text-slate-600 hover:text-slate-950"
                   }`}
                 >
@@ -103,7 +103,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((p) => !p)}
-            className="md:hidden inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-900 hover:bg-slate-200 transition-colors"
+            className="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-900 hover:bg-slate-200 transition-colors"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
           >
@@ -112,7 +112,6 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Smooth Spring Mobile Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -120,7 +119,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={prefersReducedMotion ? undefined : { opacity: 0, y: -10, scale: 0.98 }}
             transition={{ type: "spring", stiffness: 360, damping: 28 }}
-            className="md:hidden max-w-xs mx-auto mt-2.5 pointer-events-auto"
+            className="lg:hidden max-w-xs mx-auto mt-2.5 pointer-events-auto"
           >
             <nav
               className="glass-nav rounded-2xl p-3 flex flex-col gap-1"

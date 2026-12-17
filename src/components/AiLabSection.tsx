@@ -317,7 +317,7 @@ export default function AiLabSection() {
         {/* Section Eyebrow */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div className="flex items-center gap-3">
-            <span className="font-mono text-xs text-teal-300 font-semibold">03</span>
+            <span className="font-mono text-xs text-teal-300 font-semibold">02</span>
             <span className="h-px w-8 bg-slate-600" aria-hidden="true" />
             <span className="font-mono text-xs uppercase tracking-[0.2em] text-slate-400">
               AI Engineering Lab

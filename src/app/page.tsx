@@ -3,6 +3,8 @@ import AgenticBuildLayer from "@/components/AgenticBuildLayer";
 import AgenticReveal from "@/components/AgenticReveal";
 import AiLabSection from "@/components/AiLabSection";
 import ContactSection from "@/components/ContactSection";
+import EcosystemSection from "@/components/EcosystemSection";
+import ExpertiseSection from "@/components/ExpertiseSection";
 import HeroSection from "@/components/HeroSection";
 import Navbar from "@/components/Navbar";
 import ProjectsSection from "@/components/ProjectsSection";
@@ -15,24 +17,30 @@ export default function HomePage() {
       <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-slate-900">
         <Navbar />
         <main id="main-content" className="flex-1">
-          <AgenticReveal agentLabel="Layout" accentColor="#4338CA" specTag="HERO · STUDIO">
+          <AgenticReveal agentLabel="Layout" accentColor="#4338CA" specTag="HERO · COMMAND CENTER">
             <HeroSection />
           </AgenticReveal>
-          <AgenticReveal agentLabel="Backend" accentColor="#0D9488" specTag="WORK · 06 SYSTEMS">
+          <AgenticReveal agentLabel="Backend" accentColor="#0D9488" specTag="01 · WORK (06)">
             <ProjectsSection />
           </AgenticReveal>
           <TechMarquee />
-          <AgenticReveal agentLabel="Mobile" accentColor="#EA580C" specTag="TRACK RECORD">
-            <TrackRecordSection />
-          </AgenticReveal>
-          <AgenticReveal agentLabel="AI-Ops" accentColor="#2563EB" specTag="AI LAB · 3 LIVE APIS">
+          <AgenticReveal agentLabel="AI-Ops" accentColor="#2563EB" specTag="02 · AI LAB">
             <AiLabSection />
           </AgenticReveal>
-          <AgenticReveal agentLabel="Type" accentColor="#7C3AED" specTag="ABOUT · EDUCATION">
+          <AgenticReveal agentLabel="RAG" accentColor="#7C3AED" specTag="03 · ECOSYSTEM">
+            <EcosystemSection />
+          </AgenticReveal>
+          <AgenticReveal agentLabel="IoT" accentColor="#4F46E5" specTag="04 · 3D CONSTELLATION">
+            <ExpertiseSection />
+          </AgenticReveal>
+          <AgenticReveal agentLabel="Mobile" accentColor="#EA580C" specTag="05 · EXPERIENCE">
+            <TrackRecordSection />
+          </AgenticReveal>
+          <AgenticReveal agentLabel="Type" accentColor="#0D9488" specTag="06 · ABOUT & EDU">
             <AboutBentoSection />
           </AgenticReveal>
         </main>
-        <AgenticReveal agentLabel="Layout" accentColor="#4338CA" specTag="CONTACT">
+        <AgenticReveal agentLabel="Layout" accentColor="#4338CA" specTag="07 · CONTACT">
           <ContactSection />
         </AgenticReveal>
       </div>
