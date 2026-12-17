@@ -17,7 +17,7 @@ import { PROFILE } from "@/data/portfolio";
 const HERO_METRICS = [
   { value: "06", label: "Shipped Systems", accent: "text-indigo-700" },
   { value: "02", label: "Production Roles", accent: "text-teal-600" },
-  { value: "13/13", label: "AI Eval Pass", accent: "text-orange-600" },
+  { value: "03", label: "Lab Prototypes", accent: "text-orange-600" },
 ];
 
 export default function HeroSection() {
@@ -79,21 +79,21 @@ export default function HeroSection() {
             </p>
 
             <h1 className="mt-3 font-display text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-tight text-slate-950 leading-[1.04]">
-              Engineering{" "}
+              Building{" "}
               <span className="bg-gradient-to-r from-indigo-700 via-teal-600 to-orange-600 bg-clip-text text-transparent">
-                intelligence.
+                real systems.
               </span>
               <br />
-              Connecting the real world.
+              Mobile, backend &amp; applied AI.
             </h1>
 
             <p className="mt-4 text-base sm:text-lg text-slate-700 leading-relaxed max-w-xl">
-              I build intelligent software systems across{" "}
+              I build{" "}
               <span className="font-semibold text-slate-900">
-                AI tool calling, native Android, React Native, FastAPI backends, and real-time GPS
-                &amp; IoT hardware
+                Android and React Native apps, FastAPI backends, GPS/IoT data pipelines, and
+                tool-calling AI prototypes
               </span>
-              —currently shipping production systems at SIWI while pursuing BS in Data Science at
+              —currently working at SIWI while pursuing the BS in Data Science and Applications at
               IIT Madras.
             </p>
 
@@ -129,7 +129,7 @@ export default function HeroSection() {
               </a>
             </div>
 
-            {/* Verified Metrics Strip + Socials */}
+            {/* Factual Overview Strip + Socials */}
             <div className="mt-8 pt-6 border-t border-slate-200/90 flex flex-wrap items-center justify-between gap-6">
               <div className="flex items-center gap-6 sm:gap-8">
                 {HERO_METRICS.map((m) => (
@@ -256,7 +256,7 @@ export default function HeroSection() {
               >
                 <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" aria-hidden="true" />
                 <span className="font-mono text-[11px] font-semibold text-slate-800 whitespace-nowrap">
-                  13/13 Golden Eval Pass
+                  SIWI · Aug 2025 – Present
                 </span>
               </motion.div>
             </motion.div>

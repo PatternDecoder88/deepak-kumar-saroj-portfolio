@@ -436,7 +436,7 @@ export default function AiLabSection() {
                 <div className="flex flex-wrap items-center justify-between gap-3 pb-3 mb-4 border-b border-white/10">
                   <div>
                     <p className="font-mono text-[10px] uppercase tracking-wider text-teal-300">
-                      Verified Golden Evaluation Run (ai-engineering/eval_suite/run_eval.py)
+                      Local Synthetic Fixture Smoke Checks (ai-engineering/eval_suite/run_eval.py)
                     </p>
                     <h4 className="font-display text-base font-semibold text-white mt-0.5">
                       {evalResults.suiteName}
@@ -447,29 +447,36 @@ export default function AiLabSection() {
                   </span>
                 </div>
 
+                <p className="text-[11px] leading-relaxed text-amber-200/90 bg-amber-500/10 border border-amber-400/25 rounded-xl px-3.5 py-2.5 mb-4">
+                  <strong>Honest scope:</strong> These {evalResults.totalCases} automated checks run against
+                  local synthetic fixtures on loopback (<code className="font-mono">{evalResults.targetEnvironment}</code>).
+                  They verify route wiring, schema allowlists, and refusal paths—not real-world LLM accuracy,
+                  production latency, or live customer fleet data.
+                </p>
+
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
                   <div className="p-3 rounded-xl bg-white/[0.04] border border-white/10">
-                    <p className="font-mono text-[10px] text-slate-400 uppercase">Pass Rate</p>
+                    <p className="font-mono text-[10px] text-slate-400 uppercase">Fixture Checks</p>
                     <p className="font-display text-lg font-bold text-emerald-300 mt-0.5">
                       {evalResults.passedCases}/{evalResults.totalCases} ({evalResults.passRatePct}%)
                     </p>
                   </div>
                   <div className="p-3 rounded-xl bg-white/[0.04] border border-white/10">
-                    <p className="font-mono text-[10px] text-slate-400 uppercase">Median Latency</p>
+                    <p className="font-mono text-[10px] text-slate-400 uppercase">Local Loopback p50</p>
                     <p className="font-display text-lg font-bold text-white mt-0.5">
                       {evalResults.latencyMs.p50} ms
                     </p>
                   </div>
                   <div className="p-3 rounded-xl bg-white/[0.04] border border-white/10">
-                    <p className="font-mono text-[10px] text-slate-400 uppercase">P95 Latency</p>
+                    <p className="font-mono text-[10px] text-slate-400 uppercase">Local Loopback p95</p>
                     <p className="font-display text-lg font-bold text-sky-300 mt-0.5">
                       {evalResults.latencyMs.p95} ms
                     </p>
                   </div>
                   <div className="p-3 rounded-xl bg-white/[0.04] border border-white/10">
-                    <p className="font-mono text-[10px] text-slate-400 uppercase">Scope</p>
+                    <p className="font-mono text-[10px] text-slate-400 uppercase">Data Source</p>
                     <p className="font-mono text-xs text-teal-200 mt-1.5">
-                      Tools · RAG · Safety · MCP
+                      Synthetic Fixtures Only
                     </p>
                   </div>
                 </div>
