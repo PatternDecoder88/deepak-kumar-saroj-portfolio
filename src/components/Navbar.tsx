@@ -9,9 +9,9 @@ const NAV_ITEMS = [
   { id: "hero", label: "Home" },
   { id: "projects", label: "Work" },
   { id: "ai-lab", label: "AI Lab" },
-  { id: "ecosystem", label: "Ecosystem" },
+  { id: "architecture", label: "Arch" },
+  { id: "notes", label: "Notes" },
   { id: "expertise", label: "Stack" },
-  { id: "experience", label: "Experience" },
   { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ];

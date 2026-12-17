@@ -30,7 +30,7 @@ export default function ExpertiseSection() {
     <section id="expertise" className="py-20 sm:py-28 border-b border-border bg-pearl/70">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <div className="flex items-center gap-3 mb-4">
-          <span className="font-mono text-xs text-teal-accent font-semibold">04</span>
+          <span className="font-mono text-xs text-teal-accent font-semibold">06</span>
           <span className="h-px w-8 bg-border-strong" aria-hidden="true" />
           <span className="font-mono text-xs uppercase tracking-[0.2em] text-ink-muted">
             Interactive Technical Universe

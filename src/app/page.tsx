@@ -2,8 +2,10 @@ import AboutBentoSection from "@/components/AboutBentoSection";
 import AgenticBuildLayer from "@/components/AgenticBuildLayer";
 import AgenticReveal from "@/components/AgenticReveal";
 import AiLabSection from "@/components/AiLabSection";
+import ArchitectureGallerySection from "@/components/ArchitectureGallerySection";
 import ContactSection from "@/components/ContactSection";
 import EcosystemSection from "@/components/EcosystemSection";
+import EngineeringNotesSection from "@/components/EngineeringNotesSection";
 import ExpertiseSection from "@/components/ExpertiseSection";
 import HeroSection from "@/components/HeroSection";
 import Navbar from "@/components/Navbar";
@@ -30,17 +32,23 @@ export default function HomePage() {
           <AgenticReveal agentLabel="RAG" accentColor="#7C3AED" specTag="03 · ECOSYSTEM">
             <EcosystemSection />
           </AgenticReveal>
-          <AgenticReveal agentLabel="IoT" accentColor="#4F46E5" specTag="04 · 3D CONSTELLATION">
+          <AgenticReveal agentLabel="Architect" accentColor="#0D9488" specTag="04 · ARCHITECTURE (07)">
+            <ArchitectureGallerySection />
+          </AgenticReveal>
+          <AgenticReveal agentLabel="Notes" accentColor="#4338CA" specTag="05 · NOTES (08)">
+            <EngineeringNotesSection />
+          </AgenticReveal>
+          <AgenticReveal agentLabel="IoT" accentColor="#4F46E5" specTag="06 · 3D CONSTELLATION">
             <ExpertiseSection />
           </AgenticReveal>
-          <AgenticReveal agentLabel="Mobile" accentColor="#EA580C" specTag="05 · EXPERIENCE">
+          <AgenticReveal agentLabel="Mobile" accentColor="#EA580C" specTag="07 · EXPERIENCE">
             <TrackRecordSection />
           </AgenticReveal>
-          <AgenticReveal agentLabel="Type" accentColor="#0D9488" specTag="06 · ABOUT & EDU">
+          <AgenticReveal agentLabel="Type" accentColor="#0D9488" specTag="08 · ABOUT & EDU">
             <AboutBentoSection />
           </AgenticReveal>
         </main>
-        <AgenticReveal agentLabel="Layout" accentColor="#4338CA" specTag="07 · CONTACT">
+        <AgenticReveal agentLabel="Layout" accentColor="#4338CA" specTag="09 · CONTACT">
           <ContactSection />
         </AgenticReveal>
       </div>
