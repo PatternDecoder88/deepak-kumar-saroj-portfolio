@@ -1,339 +1,184 @@
 "use client";
 
-import { useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
-import {
-  Activity,
-  ArrowDownRight,
-  Cpu,
-  Download,
-  Github,
-  Linkedin,
-  Network,
-  Server,
-  Smartphone,
-  Sparkles,
-} from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, Download, Github, Linkedin } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 
-const UNIVERSE_DOMAINS = [
-  {
-    id: "applied-ai",
-    label: "Applied AI",
-    icon: Sparkles,
-    stack: "LLM Integration · FastAPI · Structured Output",
-    detail: "Production conversational AI backend connected to MongoDB and GPS tracking services.",
-  },
-  {
-    id: "agentic",
-    label: "Agentic Systems",
-    icon: Network,
-    stack: "Tool Calling · Schema Validation · Guardrails",
-    detail: "Deterministic tool-calling workflows translating natural language into scoped backend queries.",
-  },
-  {
-    id: "mobile",
-    label: "Mobile Engineering",
-    icon: Smartphone,
-    stack: "Android (Java) · React Native (Expo) · TypeScript",
-    detail: "Native Android fleet, POS, school, and field apps plus 16-screen Expo healthcare CRM.",
-  },
-  {
-    id: "backend",
-    label: "Backend Systems",
-    icon: Server,
-    stack: "Python · FastAPI · Flask · Node.js · MongoDB · SQL",
-    detail: "REST APIs, JWT auth, operational reporting, and multi-protocol telemetry processing.",
-  },
-  {
-    id: "iot",
-    label: "IoT & Devices",
-    icon: Cpu,
-    stack: "BLE · UART · GPS Trackers · QR Pairing",
-    detail: "Android hardware utilities for BLE discovery, QR identification, UART serial config, and sensors.",
-  },
-  {
-    id: "realtime",
-    label: "Real-Time Data",
-    icon: Activity,
-    stack: "MQTT · TCP/IP · Socket.IO · Live Sync",
-    detail: "Low-latency telemetry ingestion and live map streaming for vehicles and school buses.",
-  },
+const HERO_METRICS = [
+  { value: "06", label: "SHIPPED SYSTEMS" },
+  { value: "02", label: "PRODUCTION ROLES" },
+  { value: "13/13", label: "AI EVAL PASS RATE" },
 ];
 
 export default function HeroSection() {
-  const [selectedId, setSelectedId] = useState<string>("applied-ai");
-  const stageRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
-
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [5, -5]), {
-    stiffness: 170,
-    damping: 22,
-  });
-  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-6, 6]), {
-    stiffness: 170,
-    damping: 22,
-  });
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (prefersReducedMotion || !stageRef.current) return;
-    const rect = stageRef.current.getBoundingClientRect();
-    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
-    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
-  };
-
-  const selected =
-    UNIVERSE_DOMAINS.find((d) => d.id === selectedId) || UNIVERSE_DOMAINS[0];
 
   return (
     <section
       id="hero"
-      className="relative border-b border-border editorial-grid overflow-hidden"
+      className="relative min-h-[92vh] flex flex-col justify-between bg-[#080809] border-b border-white/10 overflow-hidden pt-24 sm:pt-28 pb-10"
     >
-      {/* Subtle Giant Editorial Backdrop Typography */}
+      {/* Subtle radial vermilion glow behind portrait */}
       <div
-        className="pointer-events-none select-none absolute -top-6 sm:-top-10 left-1/2 -translate-x-1/2 w-full text-center overflow-hidden"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle at 52% 46%, rgba(255, 77, 41, 0.16), transparent 50%)",
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Giant Edge-to-Edge Vermilion PORTFOLIO Backdrop (Exact Video Signature) */}
+      <div
+        className="pointer-events-none select-none absolute top-16 sm:top-14 left-1/2 -translate-x-1/2 w-full text-center overflow-hidden z-0"
         aria-hidden="true"
       >
-        <span className="font-display font-extrabold text-[20vw] sm:text-[15vw] lg:text-[180px] leading-none tracking-[-0.06em] text-ink/[0.035] uppercase whitespace-nowrap">
+        <span className="font-condensed text-[26vw] sm:text-[22vw] lg:text-[250px] leading-[0.86] tracking-[-0.02em] text-[#FF4D29] opacity-90 uppercase whitespace-nowrap block">
           PORTFOLIO
         </span>
       </div>
 
-      <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-10 pb-16 sm:pt-14 sm:pb-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Editorial Column */}
+      {/* Main 3-Column Editorial Stage */}
+      <div className="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-8 my-auto pt-8 sm:pt-14">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-end">
+          {/* Left Identity Column */}
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6 flex flex-col"
+            className="lg:col-span-5 flex flex-col pb-4"
           >
-            <div className="inline-flex items-center gap-2.5 self-start px-3.5 py-1.5 rounded-full glass-pill text-xs font-mono text-ink-secondary mb-5">
-              <span className="relative flex h-2 w-2" aria-hidden="true">
-                <span className="animate-pulse-ring absolute inline-flex h-full w-full rounded-full bg-teal-accent opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-teal-accent" />
-              </span>
-              <span>Applied AI &amp; Software Systems Engineer · SIWI</span>
-            </div>
-
-            <p className="font-mono text-xs sm:text-[13px] uppercase tracking-[0.22em] text-teal-accent font-semibold">
-              {PROFILE.name}
+            <p className="font-mono text-xs sm:text-sm text-slate-300 tracking-wide mb-2">
+              Hello, I&apos;m
             </p>
 
-            <h1 className="mt-3 font-display text-4xl sm:text-5xl lg:text-[52px] font-bold tracking-tight text-ink leading-[1.06]">
-              Engineering intelligence. Connecting the real world.
+            <h1 className="font-condensed text-5xl sm:text-6xl lg:text-[72px] leading-[0.94] tracking-tight text-white uppercase">
+              DEEPAK
+              <br />
+              KUMAR SAROJ.
             </h1>
 
-            <p className="mt-4 font-mono text-xs sm:text-[13px] text-electric-accent leading-relaxed">
-              Mobile Applications | Backend Engineering | Agentic AI | IoT | Real-Time Systems
+            <p className="mt-3 font-condensed text-xl sm:text-2xl tracking-wide text-[#FF4D29] uppercase leading-tight">
+              APPLIED AI &amp; SOFTWARE SYSTEMS ENGINEER
             </p>
 
-            <p className="mt-5 text-base sm:text-lg text-ink-secondary leading-relaxed">
-              I build intelligent software systems across AI, mobile, backend infrastructure and IoT.
+            <p className="mt-4 text-sm sm:text-[15px] text-slate-300 leading-relaxed max-w-md">
+              I build intelligent software systems across AI tool calling, native Android, React
+              Native, FastAPI backends, and real-time GPS &amp; IoT hardware—currently engineering
+              production systems at SIWI while pursuing BS in Data Science at IIT Madras.
             </p>
 
-            <p className="mt-3 text-sm text-ink-muted leading-relaxed">
-              I engineer intelligent applications and connected systems—combining LLM integration,
-              tool-calling workflows, native Android and React Native apps, FastAPI/Flask backends,
-              and real-world GPS, BLE, and UART hardware.
-            </p>
-
-            {/* Hero CTAs */}
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
-                href="#ai-lab"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-ink text-canvas text-sm font-medium hover:bg-teal-accent transition-all shadow-card hover:-translate-y-0.5"
+                href="#projects"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#FF4D29] text-white font-mono text-xs font-semibold uppercase tracking-wider hover:bg-[#e63e1c] transition-colors"
               >
-                <span>Explore Engineering</span>
-                <ArrowDownRight className="w-4 h-4" aria-hidden="true" />
+                <span>View Work</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
 
               <a
-                href="#projects"
-                className="inline-flex items-center gap-2 px-4 py-3 rounded-xl glass-pill text-ink text-sm font-medium hover:border-teal-accent hover:text-teal-accent transition-all"
+                href="#ai-lab"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-white/5 border border-white/15 text-slate-200 font-mono text-xs uppercase tracking-wider hover:border-[#FF4D29] hover:text-white transition-colors"
               >
-                <span>View Selected Projects</span>
+                <span>Open AI Lab</span>
               </a>
 
               <a
                 href={PROFILE.resumePath}
                 download="Deepak_Kumar_Saroj_Resume.pdf"
-                className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-pearl border border-border text-ink-secondary text-sm font-medium hover:text-ink hover:border-border-strong transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-md border border-white/10 text-slate-400 font-mono text-xs hover:text-white hover:border-white/25 transition-colors"
               >
-                <Download className="w-4 h-4" aria-hidden="true" />
-                <span>Download Resume</span>
-              </a>
-            </div>
-
-            {/* Social Links */}
-            <div className="mt-7 pt-5 border-t border-border/80 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-sm">
-              <a
-                href={PROFILE.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-ink-secondary hover:text-teal-accent transition-colors font-medium"
-              >
-                <Github className="w-4 h-4" aria-hidden="true" />
-                <span>GitHub</span>
-                <span className="font-mono text-xs text-ink-muted">/PatternDecoder88</span>
-              </a>
-
-              <a
-                href={PROFILE.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-ink-secondary hover:text-teal-accent transition-colors font-medium"
-              >
-                <Linkedin className="w-4 h-4" aria-hidden="true" />
-                <span>LinkedIn</span>
-                <span className="font-mono text-xs text-ink-muted">/deepak-saroj-49bb5b220</span>
+                <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Resume</span>
               </a>
             </div>
           </motion.div>
 
-          {/* Right Column: Interactive Engineering Universe */}
+          {/* Center Editorial Portrait Column */}
           <motion.div
-            ref={stageRef}
-            onMouseMove={handleMouseMove}
-            onMouseLeave={() => {
-              mouseX.set(0);
-              mouseY.set(0);
-            }}
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            style={{ perspective: 1100 }}
-            className="lg:col-span-6"
+            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5 flex justify-center"
           >
-            <motion.div
-              style={
-                prefersReducedMotion
-                  ? undefined
-                  : { rotateX, rotateY, transformStyle: "preserve-3d" }
-              }
-              className="flex flex-col gap-4"
-            >
-              {/* Compact Portrait Identity Strip */}
-              <div className="glass-panel rounded-2xl p-4 flex items-center gap-4">
-                <div className="relative w-20 h-24 sm:w-24 sm:h-28 shrink-0 rounded-xl overflow-hidden border border-border bg-pearl shadow-subtle">
-                  <Image
-                    src={PROFILE.portraitPath}
-                    alt="Portrait of Deepak Kumar Saroj, Applied AI & Software Systems Engineer"
-                    fill
-                    sizes="(max-width: 640px) 80px, 96px"
-                    className="object-cover object-top"
-                    priority
-                  />
-                </div>
-                <div className="min-w-0">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-teal-accent font-semibold">
-                    Engineering Universe
-                  </p>
-                  <h2 className="font-display text-base sm:text-lg font-bold text-ink mt-0.5 truncate">
-                    {PROFILE.name}
-                  </h2>
-                  <p className="text-xs text-ink-secondary leading-relaxed mt-1">
-                    Practical engineering bridging Applied AI, Android/Expo mobile apps, Python
-                    APIs, and field IoT hardware.
-                  </p>
-                </div>
+            <div className="relative w-64 sm:w-72 lg:w-[330px] aspect-[4/5] rounded-2xl overflow-hidden border border-white/15 bg-[#101013] shadow-elevated">
+              <Image
+                src={PROFILE.portraitPath}
+                alt="Deepak Kumar Saroj — Applied AI & Software Systems Engineer"
+                fill
+                priority
+                sizes="(max-width: 768px) 280px, 340px"
+                className="object-cover object-top contrast-105 brightness-95"
+              />
+              {/* Seamless bottom obsidian fade matching video framing */}
+              <div
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#080809] via-[#080809]/65 to-transparent"
+                aria-hidden="true"
+              />
+              <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between font-mono text-[10px] text-slate-300">
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-black/70 border border-white/15">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+                  SIWI · SYSTEMS
+                </span>
+                <span className="px-2 py-0.5 rounded bg-black/70 border border-white/15 text-[#FF4D29]">
+                  LIVE BUILD
+                </span>
               </div>
-
-              {/* 6-Domain Connected Universe Card */}
-              <div className="glass-panel rounded-2xl p-5">
-                <div className="flex items-center justify-between gap-2 mb-4">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted">
-                    Intelligent Core · 6 Connected Domains
-                  </span>
-                  <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-pearl border border-border text-teal-accent">
-                    Select Node
-                  </span>
-                </div>
-
-                {/* Central Orbital Visual (Desktop/Tablet) + Touch Grid */}
-                <div className="relative">
-                  <svg
-                    viewBox="0 0 420 170"
-                    className="hidden sm:block absolute inset-0 w-full h-full pointer-events-none opacity-65"
-                    aria-hidden="true"
-                  >
-                    <ellipse
-                      cx="210"
-                      cy="85"
-                      rx="165"
-                      ry="62"
-                      fill="none"
-                      stroke="#0D7377"
-                      strokeWidth="1"
-                      strokeDasharray="4 4"
-                      className="animate-dash-flow"
-                    />
-                    <circle cx="210" cy="85" r="24" fill="rgba(13,115,119,0.08)" stroke="#0D7377" strokeWidth="1" />
-                  </svg>
-
-                  <div className="relative z-10 grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                    {UNIVERSE_DOMAINS.map((domain) => {
-                      const Icon = domain.icon;
-                      const active = domain.id === selected.id;
-                      return (
-                        <button
-                          key={domain.id}
-                          type="button"
-                          onClick={() => setSelectedId(domain.id)}
-                          aria-pressed={active}
-                          className={`text-left p-3 rounded-xl border transition-all ${
-                            active
-                              ? "bg-surface border-teal-accent shadow-card ring-1 ring-teal-accent/25"
-                              : "bg-canvas/85 border-border hover:border-border-strong hover:bg-surface"
-                          }`}
-                        >
-                          <div className="flex items-center justify-between mb-1.5">
-                            <span
-                              className={`w-6 h-6 rounded-lg flex items-center justify-center ${
-                                active
-                                  ? "bg-teal-accent text-white"
-                                  : "bg-pearl border border-border text-ink-secondary"
-                              }`}
-                            >
-                              <Icon className="w-3.5 h-3.5" aria-hidden="true" />
-                            </span>
-                            <span
-                              className={`w-1.5 h-1.5 rounded-full ${
-                                active ? "bg-teal-accent" : "bg-border-strong"
-                              }`}
-                              aria-hidden="true"
-                            />
-                          </div>
-                          <p className="font-display text-xs font-semibold text-ink truncate">
-                            {domain.label}
-                          </p>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Selected Domain Readout */}
-                <div className="mt-4 pt-4 border-t border-border/80">
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                    <span className="font-display text-sm font-semibold text-ink">
-                      {selected.label}
-                    </span>
-                    <span className="font-mono text-[10px] text-electric-accent">
-                      {selected.stack}
-                    </span>
-                  </div>
-                  <p className="text-xs text-ink-secondary leading-relaxed">
-                    {selected.detail}
-                  </p>
-                </div>
-              </div>
-            </motion.div>
+            </div>
           </motion.div>
+
+          {/* Right Vertical Verified Metrics Column */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, x: 16 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.55, delay: 0.14 }}
+            className="lg:col-span-2 flex lg:flex-col justify-between lg:justify-end gap-5 pb-4 lg:text-right border-t lg:border-t-0 border-white/10 pt-5 lg:pt-0"
+          >
+            {HERO_METRICS.map((m) => (
+              <div key={m.label}>
+                <p className="font-condensed text-3xl sm:text-4xl text-[#FF4D29] leading-none">
+                  {m.value}
+                </p>
+                <p className="font-mono text-[10px] tracking-[0.16em] text-slate-400 uppercase mt-1">
+                  {m.label}
+                </p>
+              </div>
+            ))}
+          </motion.div>
+        </div>
+      </div>
+
+      {/* Bottom Metadata Bar */}
+      <div className="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-8 pt-8 mt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] text-slate-400 uppercase tracking-wider">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+          <span>BASED IN INDIA</span>
+          <span className="text-slate-600">·</span>
+          <span>SIWI</span>
+          <span className="text-slate-600">·</span>
+          <span className="text-slate-200">OPEN TO ENGINEERING ROLES</span>
+        </div>
+
+        <div className="flex items-center gap-4">
+          <a
+            href={PROFILE.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-slate-300 hover:text-[#FF4D29] transition-colors"
+          >
+            <Github className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>GITHUB</span>
+          </a>
+          <a
+            href={PROFILE.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-slate-300 hover:text-[#FF4D29] transition-colors"
+          >
+            <Linkedin className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>LINKEDIN</span>
+          </a>
         </div>
       </div>
     </section>

@@ -9,45 +9,53 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        canvas: "#FBFBF8",
-        pearl: "#F7F6F1",
-        surface: "#FFFFFF",
-        "surface-muted": "#F2F0E9",
+        obsidian: "#080809",
+        panel: "#101013",
+        "panel-elevated": "#16161A",
+        vermilion: {
+          DEFAULT: "#FF4D29",
+          hover: "#E63E1C",
+          soft: "rgba(255, 77, 41, 0.14)",
+        },
+        // Keep semantic aliases so existing components (AiLab, Ecosystem, Modal) stay 100% compatible
+        canvas: "#080809",
+        pearl: "#101013",
+        surface: "#121216",
+        "surface-muted": "#18181D",
         ink: {
-          DEFAULT: "#0B1526",
-          secondary: "#334155",
-          muted: "#64748B",
+          DEFAULT: "#F8FAFC",
+          secondary: "#CBD5E1",
+          muted: "#94A3B8",
         },
         teal: {
-          accent: "#0D7377",
-          hover: "#095B5E",
-          soft: "#E4F3F3",
+          accent: "#FF4D29",
+          hover: "#E63E1C",
+          soft: "rgba(255, 77, 41, 0.14)",
         },
         electric: {
-          accent: "#1D5B9B",
-          soft: "#EAF2FB",
+          accent: "#38BDF8",
+          soft: "rgba(56, 189, 248, 0.14)",
         },
         steel: {
-          accent: "#2B5B84",
-          soft: "#EBF2F7",
+          accent: "#94A3B8",
+          soft: "rgba(148, 163, 184, 0.14)",
         },
         border: {
-          DEFAULT: "#E5E2D9",
-          strong: "#D2CDC0",
+          DEFAULT: "#222228",
+          strong: "#32323B",
         },
       },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
         display: ["var(--font-jakarta)", "system-ui", "sans-serif"],
+        condensed: ["var(--font-anton)", "Impact", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       boxShadow: {
-        subtle: "0 1px 2px rgba(11, 21, 38, 0.04)",
-        card: "0 6px 24px -6px rgba(11, 21, 38, 0.07), 0 1px 3px rgba(11, 21, 38, 0.04)",
-        glass:
-          "0 12px 36px -10px rgba(11, 21, 38, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.85)",
-        elevated:
-          "0 20px 48px -14px rgba(11, 21, 38, 0.14), 0 4px 12px rgba(11, 21, 38, 0.05)",
+        subtle: "0 1px 2px rgba(0, 0, 0, 0.45)",
+        card: "0 12px 32px -8px rgba(0, 0, 0, 0.65)",
+        glass: "0 14px 40px -10px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.08)",
+        elevated: "0 24px 60px -12px rgba(0, 0, 0, 0.85)",
       },
     },
   },

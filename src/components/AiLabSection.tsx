@@ -301,14 +301,14 @@ export default function AiLabSection() {
   return (
     <section
       id="ai-lab"
-      className="py-20 sm:py-28 bg-[#0B1526] text-slate-100 border-y border-slate-800 relative overflow-hidden"
+      className="py-20 sm:py-28 bg-[#080809] text-slate-100 border-b border-white/10 relative overflow-hidden"
     >
       {/* Subtle controlled dark-lab radial glow */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           backgroundImage:
-            "radial-gradient(circle at 18% 15%, rgba(13,115,119,0.22), transparent 44%), radial-gradient(circle at 86% 80%, rgba(29,91,155,0.20), transparent 46%)",
+            "radial-gradient(circle at 18% 15%, rgba(255,77,41,0.12), transparent 44%), radial-gradient(circle at 86% 80%, rgba(29,91,155,0.20), transparent 46%)",
         }}
         aria-hidden="true"
       />

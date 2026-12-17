@@ -1,54 +1,38 @@
-import AboutSection from "@/components/AboutSection";
+import AboutBentoSection from "@/components/AboutBentoSection";
 import AgenticBuildLayer from "@/components/AgenticBuildLayer";
 import AgenticReveal from "@/components/AgenticReveal";
 import AiLabSection from "@/components/AiLabSection";
 import ContactSection from "@/components/ContactSection";
-import EcosystemSection from "@/components/EcosystemSection";
-import EducationSection from "@/components/EducationSection";
-import ExperienceSection from "@/components/ExperienceSection";
-import ExpertiseSection from "@/components/ExpertiseSection";
 import HeroSection from "@/components/HeroSection";
 import Navbar from "@/components/Navbar";
 import ProjectsSection from "@/components/ProjectsSection";
-import RoadmapSection from "@/components/RoadmapSection";
 import TechMarquee from "@/components/TechMarquee";
+import TrackRecordSection from "@/components/TrackRecordSection";
 
 export default function HomePage() {
   return (
     <AgenticBuildLayer>
-      <div className="min-h-screen flex flex-col bg-canvas text-ink pb-16 sm:pb-0">
+      <div className="min-h-screen flex flex-col bg-[#080809] text-slate-100">
         <Navbar />
         <main id="main-content" className="flex-1">
-          <AgenticReveal agentLabel="Layout" accentColor="#FF4D29" specTag="HERO · 12-COL">
+          <AgenticReveal agentLabel="Layout" accentColor="#FF4D29" specTag="HERO · PORTFOLIO">
             <HeroSection />
-          </AgenticReveal>
-          <TechMarquee />
-          <AgenticReveal agentLabel="AI-Ops" accentColor="#0D9488" specTag="LAB · 3 LIVE APIS">
-            <AiLabSection />
-          </AgenticReveal>
-          <AgenticReveal agentLabel="RAG" accentColor="#7C3AED" specTag="ECOSYSTEM · 22 TOOLS">
-            <EcosystemSection />
           </AgenticReveal>
           <AgenticReveal agentLabel="Backend" accentColor="#FF4D29" specTag="WORK THAT SHIPS · 06">
             <ProjectsSection />
           </AgenticReveal>
-          <AgenticReveal agentLabel="MCP" accentColor="#059669" specTag="ROADMAP · 06">
-            <RoadmapSection />
+          <TechMarquee />
+          <AgenticReveal agentLabel="Mobile" accentColor="#D97706" specTag="TRACK RECORD">
+            <TrackRecordSection />
           </AgenticReveal>
-          <AgenticReveal agentLabel="IoT" accentColor="#4F46E5" specTag="3D CONSTELLATION">
-            <ExpertiseSection />
+          <AgenticReveal agentLabel="AI-Ops" accentColor="#0D9488" specTag="LIVE AI LAB · 3 APIS">
+            <AiLabSection />
           </AgenticReveal>
-          <AgenticReveal agentLabel="Type" accentColor="#0284C7" specTag="ENGINEERING STORY">
-            <AboutSection />
-          </AgenticReveal>
-          <AgenticReveal agentLabel="Mobile" accentColor="#E11D48" specTag="EXPERIENCE">
-            <ExperienceSection />
-          </AgenticReveal>
-          <AgenticReveal agentLabel="QA" accentColor="#D97706" specTag="EDUCATION">
-            <EducationSection />
+          <AgenticReveal agentLabel="Type" accentColor="#7C3AED" specTag="ABOUT · EDUCATION · SKILLS">
+            <AboutBentoSection />
           </AgenticReveal>
         </main>
-        <AgenticReveal agentLabel="Layout" accentColor="#FF4D29" specTag="CONTACT">
+        <AgenticReveal agentLabel="Layout" accentColor="#FF4D29" specTag="CONTACT · SHIP IT">
           <ContactSection />
         </AgenticReveal>
       </div>

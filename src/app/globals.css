@@ -5,77 +5,65 @@
 :root {
   --font-inter: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-jakarta: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-anton: "Anton", "Impact", "Arial Narrow", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #fbfbf8;
-    color: #0b1526;
+    background-color: #080809;
+    color: #f8fafc;
+    color-scheme: dark;
   }
 
   body {
-    background-color: #fbfbf8;
-    color: #0b1526;
+    background-color: #080809;
+    color: #f8fafc;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
   }
 
   ::selection {
-    background-color: #e4f3f3;
-    color: #095b5e;
+    background-color: #ff4d29;
+    color: #ffffff;
   }
 
   :focus-visible {
-    outline: 2px solid #0d7377;
+    outline: 2px solid #ff4d29;
     outline-offset: 2px;
   }
 }
 
-/* Light-first frosted glass surfaces */
 .glass-nav {
-  background: rgba(251, 251, 248, 0.78);
-  backdrop-filter: blur(14px) saturate(150%);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
-  border: 1px solid rgba(210, 205, 192, 0.75);
-  box-shadow: 0 8px 28px -8px rgba(11, 21, 38, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  background: rgba(14, 14, 17, 0.82);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.75);
 }
 
 .glass-panel {
-  background: rgba(255, 255, 255, 0.76);
-  backdrop-filter: blur(12px) saturate(140%);
-  -webkit-backdrop-filter: blur(12px) saturate(140%);
-  border: 1px solid rgba(229, 226, 217, 0.92);
-  box-shadow: 0 12px 36px -12px rgba(11, 21, 38, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  background: rgba(16, 16, 19, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .glass-pill {
-  background: rgba(255, 255, 255, 0.86);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(210, 205, 192, 0.8);
-  box-shadow: 0 4px 14px -4px rgba(11, 21, 38, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  background: rgba(20, 20, 24, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-/* Subtle editorial grid & pearl aura */
 .editorial-grid {
   background-image:
-    radial-gradient(circle at 82% 18%, rgba(13, 115, 119, 0.075), transparent 42%),
-    radial-gradient(circle at 14% 72%, rgba(29, 91, 155, 0.065), transparent 45%),
-    linear-gradient(to right, rgba(11, 21, 38, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(11, 21, 38, 0.035) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    radial-gradient(circle at 50% 30%, rgba(255, 77, 41, 0.12), transparent 52%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
 }
 
-.contact-aura {
-  background-image:
-    radial-gradient(circle at 12% 20%, rgba(13, 115, 119, 0.09), transparent 48%),
-    radial-gradient(circle at 88% 80%, rgba(29, 91, 155, 0.09), transparent 48%);
-}
-
-/* Subtle SVG/CSS telemetry & wave animations */
 @keyframes dashFlow {
   to {
     stroke-dashoffset: -48;
@@ -107,20 +95,6 @@
   }
 }
 
-.animate-dash-flow {
-  animation: dashFlow 2.6s linear infinite;
-}
-
-.animate-pulse-ring {
-  animation: pulseRing 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-}
-
-.animate-scan-beam,
-  .animate-marquee {
-  animation: scanBeam 2.8s ease-in-out infinite;
-}
-
-
 @keyframes marqueeScroll {
   0% {
     transform: translateX(0%);
@@ -130,8 +104,20 @@
   }
 }
 
+.animate-dash-flow {
+  animation: dashFlow 2.6s linear infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-scan-beam {
+  animation: scanBeam 2.8s ease-in-out infinite;
+}
+
 .animate-marquee {
-  animation: marqueeScroll 32s linear infinite;
+  animation: marqueeScroll 30s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
