@@ -93,7 +93,17 @@ export default function HeroSection() {
       id="hero"
       className="relative border-b border-border editorial-grid overflow-hidden"
     >
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 pt-10 pb-16 sm:pt-14 sm:pb-24">
+      {/* Subtle Giant Editorial Backdrop Typography */}
+      <div
+        className="pointer-events-none select-none absolute -top-6 sm:-top-10 left-1/2 -translate-x-1/2 w-full text-center overflow-hidden"
+        aria-hidden="true"
+      >
+        <span className="font-display font-extrabold text-[20vw] sm:text-[15vw] lg:text-[180px] leading-none tracking-[-0.06em] text-ink/[0.035] uppercase whitespace-nowrap">
+          PORTFOLIO
+        </span>
+      </div>
+
+      <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-10 pb-16 sm:pt-14 sm:pb-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Editorial Column */}
           <motion.div

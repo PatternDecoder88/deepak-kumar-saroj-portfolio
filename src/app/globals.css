@@ -115,8 +115,23 @@
   animation: pulseRing 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
-.animate-scan-beam {
+.animate-scan-beam,
+  .animate-marquee {
   animation: scanBeam 2.8s ease-in-out infinite;
+}
+
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marqueeScroll 32s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -126,7 +141,8 @@
 
   .animate-dash-flow,
   .animate-pulse-ring,
-  .animate-scan-beam {
+  .animate-scan-beam,
+  .animate-marquee {
     animation: none !important;
   }
 
