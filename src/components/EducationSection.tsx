@@ -3,31 +3,31 @@ import { CERTIFICATIONS, EDUCATION } from "@/data/portfolio";
 
 export default function EducationSection() {
   return (
-    <section id="education" className="py-20 sm:py-24 border-b border-border bg-surface">
+    <section id="education" className="py-20 sm:py-28 border-b border-border bg-surface">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <div className="flex items-center gap-3 mb-4">
-          <span className="font-mono text-xs text-teal-accent font-medium">05</span>
+          <span className="font-mono text-xs text-teal-accent font-semibold">08</span>
           <span className="h-px w-8 bg-border-strong" aria-hidden="true" />
-          <span className="font-mono text-xs uppercase tracking-widest text-ink-muted">
+          <span className="font-mono text-xs uppercase tracking-[0.2em] text-ink-muted">
             Education &amp; Certifications
           </span>
         </div>
 
         <div className="max-w-2xl mb-12">
           <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink tracking-tight">
-            Academic foundation, training &amp; mentorship.
+            Academic foundation, certifications &amp; mentorship.
           </h2>
           <p className="mt-3 text-base text-ink-secondary leading-relaxed">
-            Grounded in physics and ongoing data science coursework at IIT Madras, complemented by
-            formal software training and peer mentorship.
+            Built on a physics degree, ongoing data science coursework at IIT Madras, formal
+            software certifications, and developer mentorship.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Academic Timeline */}
-          <div className="lg:col-span-7 bg-canvas border border-border rounded-2xl p-6 sm:p-7">
+          {/* Academic Background */}
+          <div className="lg:col-span-7 glass-panel rounded-2xl p-6 sm:p-7">
             <div className="flex items-center gap-2.5 mb-6">
-              <span className="w-8 h-8 rounded-lg bg-teal-soft text-teal-accent flex items-center justify-center">
+              <span className="w-8 h-8 rounded-xl bg-teal-soft text-teal-accent flex items-center justify-center">
                 <GraduationCap className="w-4 h-4" aria-hidden="true" />
               </span>
               <h3 className="font-display text-lg font-semibold text-ink">
@@ -48,10 +48,10 @@ export default function EducationSection() {
                     <p className="text-sm text-ink-secondary mt-0.5">{item.institution}</p>
                   </div>
                   <span
-                    className={`self-start font-mono text-xs px-2.5 py-1 rounded-md shrink-0 ${
+                    className={`self-start font-mono text-xs px-2.5 py-1 rounded-lg shrink-0 ${
                       item.highlight
                         ? "bg-teal-soft text-teal-accent font-medium"
-                        : "bg-surface border border-border text-ink-muted"
+                        : "bg-pearl border border-border text-ink-muted"
                     }`}
                   >
                     {item.status}
@@ -63,9 +63,9 @@ export default function EducationSection() {
 
           {/* Certifications & Mentorship */}
           <div className="lg:col-span-5 flex flex-col gap-5">
-            <div className="bg-canvas border border-border rounded-2xl p-6">
+            <div className="glass-panel rounded-2xl p-6">
               <div className="flex items-center gap-2.5 mb-3">
-                <span className="w-8 h-8 rounded-lg bg-steel-soft text-steel-accent flex items-center justify-center">
+                <span className="w-8 h-8 rounded-xl bg-electric-soft text-electric-accent flex items-center justify-center">
                   <Award className="w-4 h-4" aria-hidden="true" />
                 </span>
                 <div>
@@ -80,7 +80,7 @@ export default function EducationSection() {
                 {CERTIFICATIONS.subjects.map((subject) => (
                   <span
                     key={subject}
-                    className="px-2.5 py-1 rounded-md bg-surface border border-border text-xs font-medium text-ink"
+                    className="px-2.5 py-1 rounded-lg bg-surface border border-border text-xs font-medium text-ink shadow-subtle"
                   >
                     {subject}
                   </span>
@@ -88,9 +88,9 @@ export default function EducationSection() {
               </div>
             </div>
 
-            <div className="bg-canvas border border-border rounded-2xl p-6">
+            <div className="glass-panel rounded-2xl p-6">
               <div className="flex items-center gap-2.5 mb-3">
-                <span className="w-8 h-8 rounded-lg bg-teal-soft text-teal-accent flex items-center justify-center">
+                <span className="w-8 h-8 rounded-xl bg-teal-soft text-teal-accent flex items-center justify-center">
                   <Users className="w-4 h-4" aria-hidden="true" />
                 </span>
                 <h3 className="font-display text-base font-semibold text-ink">

@@ -3,32 +3,31 @@ import { EXPERIENCE } from "@/data/portfolio";
 
 export default function ExperienceSection() {
   return (
-    <section id="experience" className="py-20 sm:py-24 border-b border-border bg-canvas">
+    <section id="experience" className="py-20 sm:py-28 border-b border-border bg-pearl/70">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <div className="flex items-center gap-3 mb-4">
-          <span className="font-mono text-xs text-teal-accent font-medium">04</span>
+          <span className="font-mono text-xs text-teal-accent font-semibold">07</span>
           <span className="h-px w-8 bg-border-strong" aria-hidden="true" />
-          <span className="font-mono text-xs uppercase tracking-widest text-ink-muted">
+          <span className="font-mono text-xs uppercase tracking-[0.2em] text-ink-muted">
             Professional Experience
           </span>
         </div>
 
         <div className="max-w-2xl mb-12">
           <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink tracking-tight">
-            Work history &amp; production responsibilities.
+            Production roles &amp; operational deliverables.
           </h2>
           <p className="mt-3 text-base text-ink-secondary leading-relaxed">
-            Delivering mobile, backend, POS, and hardware-connected software in active production
-            environments.
+            Hands-on software engineering across enterprise fleet tracking, AI backends, POS
+            systems, school management, and field hardware integration.
           </p>
         </div>
 
-        <div className="relative space-y-8 before:hidden md:before:block before:absolute before:left-[15px] before:top-3 before:bottom-3 before:w-px before:bg-border-strong">
+        <div className="relative space-y-8 before:hidden md:before:block before:absolute before:left-[15px] before:top-4 before:bottom-4 before:w-px before:bg-border-strong">
           {EXPERIENCE.map((item) => (
             <div key={item.id} className="relative md:pl-12">
-              {/* Timeline marker */}
               <div
-                className={`hidden md:flex absolute left-0 top-6 w-8 h-8 rounded-full border items-center justify-center ${
+                className={`hidden md:flex absolute left-0 top-7 w-8 h-8 rounded-full border items-center justify-center ${
                   item.current
                     ? "bg-teal-accent border-teal-accent text-white shadow-subtle"
                     : "bg-surface border-border-strong text-ink-secondary"
@@ -38,7 +37,7 @@ export default function ExperienceSection() {
                 <Briefcase className="w-3.5 h-3.5" />
               </div>
 
-              <div className="bg-surface border border-border rounded-2xl p-6 sm:p-8 shadow-subtle">
+              <div className="glass-panel rounded-2xl p-6 sm:p-8">
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-5 border-b border-border">
                   <div>
                     <div className="flex flex-wrap items-center gap-2.5">
@@ -46,12 +45,12 @@ export default function ExperienceSection() {
                         {item.company}
                       </h3>
                       {item.current && (
-                        <span className="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-teal-soft text-teal-accent font-medium">
+                        <span className="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-teal-soft text-teal-accent font-semibold">
                           Current Role
                         </span>
                       )}
                     </div>
-                    <p className="mt-1 text-base font-medium text-steel-accent">
+                    <p className="mt-1 text-base font-medium text-electric-accent">
                       {item.role}
                     </p>
                   </div>
@@ -74,7 +73,7 @@ export default function ExperienceSection() {
                   {item.initiatives.map((initiative) => (
                     <div
                       key={initiative.title}
-                      className="p-4 rounded-xl bg-canvas border border-border flex flex-col justify-between"
+                      className="p-4 rounded-xl bg-surface/90 border border-border flex flex-col justify-between shadow-subtle"
                     >
                       <div>
                         <h4 className="font-display text-sm font-semibold text-ink">
@@ -88,7 +87,7 @@ export default function ExperienceSection() {
                         {initiative.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="px-2 py-0.5 rounded bg-surface border border-border font-mono text-[10px] text-ink-muted"
+                            className="px-2 py-0.5 rounded-md bg-pearl border border-border font-mono text-[10px] text-ink-muted"
                           >
                             {tag}
                           </span>

@@ -1,27 +1,30 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion, useScroll } from "framer-motion";
 import { Download, Menu, X } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 
 const NAV_ITEMS = [
+  { id: "hero", label: "Home" },
+  { id: "projects", label: "Work" },
+  { id: "ai-lab", label: "AI Lab" },
+  { id: "architecture", label: "Arch" },
+  { id: "notes", label: "Notes" },
+  { id: "expertise", label: "Stack" },
   { id: "about", label: "About" },
-  { id: "expertise", label: "Expertise" },
-  { id: "projects", label: "Projects" },
-  { id: "experience", label: "Experience" },
-  { id: "education", label: "Education" },
   { id: "contact", label: "Contact" },
 ];
 
 export default function Navbar() {
   const [activeId, setActiveId] = useState<string>("hero");
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 16);
-      const scrollPos = window.scrollY + 140;
+      const scrollPos = window.scrollY + 180;
       let current = "hero";
       for (const item of NAV_ITEMS) {
         const el = document.getElementById(item.id);
@@ -37,109 +40,117 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const handleLinkClick = () => {
-    setMobileOpen(false);
-  };
-
   return (
-    <header
-      className={`sticky top-0 z-50 transition-all duration-200 ${
-        scrolled
-          ? "bg-canvas/95 backdrop-blur-md border-b border-border shadow-subtle"
-          : "bg-canvas/85 backdrop-blur-sm border-b border-transparent"
-      }`}
-    >
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-        <a
-          href="#hero"
-          className="flex items-center gap-2.5 group focus-visible:rounded-md"
-          aria-label="Deepak Kumar Saroj — Back to top"
-        >
-          <span className="w-8 h-8 rounded-lg bg-ink text-canvas font-display font-bold text-xs tracking-wider flex items-center justify-center group-hover:bg-teal-accent transition-colors">
-            DS
-          </span>
-          <span className="font-display font-semibold text-sm sm:text-[15px] text-ink tracking-tight">
-            Deepak Kumar Saroj
-          </span>
-        </a>
+    <header className="fixed top-4 left-0 right-0 z-50 pointer-events-none px-4">
+      {!prefersReducedMotion && (
+        <motion.div
+          style={{ scaleX: scrollYProgress }}
+          className="fixed top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-indigo-600 via-teal-500 to-orange-500 origin-left z-[60]"
+          aria-hidden="true"
+        />
+      )}
 
-        <nav className="hidden md:flex items-center gap-1" aria-label="Primary navigation">
-          {NAV_ITEMS.map((item) => {
-            const isActive = activeId === item.id;
-            return (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
-                  isActive
-                    ? "text-teal-accent bg-teal-soft/80"
-                    : "text-ink-secondary hover:text-ink hover:bg-surface-muted"
-                }`}
-              >
-                {item.label}
-              </a>
-            );
-          })}
-        </nav>
+      <div className="max-w-fit mx-auto pointer-events-auto">
+        <div className="glass-nav rounded-full px-2.5 py-1.5 flex items-center gap-1.5 sm:gap-2.5">
+          <a
+            href="#hero"
+            className="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-700 to-teal-600 text-white font-display font-bold text-xs tracking-wider flex items-center justify-center hover:scale-105 transition-transform shadow-sm shrink-0"
+            aria-label="Deepak Kumar Saroj — Home"
+          >
+            {PROFILE.initials}
+          </a>
 
-        <div className="flex items-center gap-2.5">
+          <nav
+            className="hidden lg:flex items-center gap-0.5"
+            aria-label="Primary navigation"
+          >
+            {NAV_ITEMS.map((item) => {
+              const active = activeId === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  className={`relative px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
+                    active ? "text-indigo-800" : "text-slate-600 hover:text-slate-950"
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="nav-active-bubble"
+                      transition={
+                        prefersReducedMotion
+                          ? { duration: 0 }
+                          : { type: "spring", stiffness: 380, damping: 30 }
+                      }
+                      className="absolute inset-0 rounded-full bg-indigo-50 border border-indigo-200/80 -z-10"
+                    />
+                  )}
+                  <span className="relative z-10">{item.label}</span>
+                </a>
+              );
+            })}
+          </nav>
+
           <a
             href={PROFILE.resumePath}
             download="Deepak_Kumar_Saroj_Resume.pdf"
-            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-border-strong bg-surface text-xs font-medium text-ink hover:border-teal-accent hover:text-teal-accent transition-colors shadow-subtle"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-900 text-white text-xs font-medium hover:bg-indigo-700 transition-colors shadow-sm"
           >
-            <Download className="w-3.5 h-3.5" aria-hidden="true" />
+            <Download className="w-3 h-3" aria-hidden="true" />
             <span>Resume</span>
           </a>
 
           <button
             type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-border bg-surface text-ink hover:bg-surface-muted transition-colors"
-            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            onClick={() => setMobileOpen((p) => !p)}
+            className="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-900 hover:bg-slate-200 transition-colors"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
-            aria-controls="mobile-navigation"
           >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
         </div>
       </div>
 
-      {mobileOpen && (
-        <div
-          id="mobile-navigation"
-          className="md:hidden border-t border-border bg-surface px-5 py-4 shadow-elevated"
-        >
-          <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
-            {NAV_ITEMS.map((item) => {
-              const isActive = activeId === item.id;
-              return (
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: -10, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={prefersReducedMotion ? undefined : { opacity: 0, y: -10, scale: 0.98 }}
+            transition={{ type: "spring", stiffness: 360, damping: 28 }}
+            className="lg:hidden max-w-xs mx-auto mt-2.5 pointer-events-auto"
+          >
+            <nav
+              className="glass-nav rounded-2xl p-3 flex flex-col gap-1"
+              aria-label="Mobile navigation"
+            >
+              {NAV_ITEMS.map((item) => (
                 <a
                   key={item.id}
                   href={`#${item.id}`}
-                  onClick={handleLinkClick}
-                  className={`px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                    isActive
-                      ? "bg-teal-soft text-teal-accent"
-                      : "text-ink-secondary hover:bg-surface-muted hover:text-ink"
+                  onClick={() => setMobileOpen(false)}
+                  className={`px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                    activeId === item.id
+                      ? "bg-indigo-50 text-indigo-700"
+                      : "text-slate-700 hover:bg-slate-100"
                   }`}
                 >
                   {item.label}
                 </a>
-              );
-            })}
-            <a
-              href={PROFILE.resumePath}
-              download="Deepak_Kumar_Saroj_Resume.pdf"
-              onClick={handleLinkClick}
-              className="mt-2 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-ink text-canvas text-sm font-medium hover:bg-teal-accent transition-colors"
-            >
-              <Download className="w-4 h-4" aria-hidden="true" />
-              <span>Download Resume (PDF)</span>
-            </a>
-          </nav>
-        </div>
-      )}
+              ))}
+              <a
+                href={PROFILE.resumePath}
+                download="Deepak_Kumar_Saroj_Resume.pdf"
+                onClick={() => setMobileOpen(false)}
+                className="mt-1.5 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-center text-sm font-medium hover:bg-indigo-700 transition-colors"
+              >
+                Download Resume (PDF)
+              </a>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

@@ -5,6 +5,7 @@
 :root {
   --font-inter: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-jakarta: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-anton: "Anton", "Impact", "Arial Narrow", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -12,31 +13,128 @@
   html {
     scroll-behavior: smooth;
     background-color: #faf9f6;
-    color: #0f1b2d;
+    color: #0f172a;
+    color-scheme: light;
   }
 
   body {
     background-color: #faf9f6;
-    color: #0f1b2d;
+    color: #0f172a;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
   }
 
   ::selection {
-    background-color: #e6f4f4;
-    color: #095b5e;
+    background-color: #e0e7ff;
+    color: #312e81;
   }
 
   :focus-visible {
-    outline: 2px solid #0d7377;
+    outline: 2px solid #4338ca;
     outline-offset: 2px;
   }
+}
+
+/* Premium frosted light-glass surfaces */
+.glass-nav {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 12px 32px -10px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 16px 40px -14px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  box-shadow: 0 6px 20px -6px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+/* Rich luminous studio aurora backdrop */
+.hero-aurora {
+  background-color: #faf9f6;
+  background-image:
+    radial-gradient(circle at 72% 34%, rgba(99, 102, 241, 0.16), transparent 44%),
+    radial-gradient(circle at 84% 72%, rgba(13, 148, 136, 0.14), transparent 42%),
+    radial-gradient(circle at 18% 22%, rgba(249, 115, 22, 0.09), transparent 44%),
+    linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+}
+
+.contact-aurora {
+  background-color: #f3f5fa;
+  background-image:
+    radial-gradient(circle at 14% 24%, rgba(99, 102, 241, 0.12), transparent 46%),
+    radial-gradient(circle at 86% 76%, rgba(13, 148, 136, 0.12), transparent 46%);
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-marquee {
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .animate-float-slow,
+  .animate-marquee,
+  .animate-pulse-ring {
+    animation: none !important;
   }
 
   *,
@@ -47,10 +145,4 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-.editorial-grid {
-  background-image: linear-gradient(to right, rgba(15, 27, 45, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 27, 45, 0.04) 1px, transparent 1px);
-  background-size: 36px 36px;
 }
