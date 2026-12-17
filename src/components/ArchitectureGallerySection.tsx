@@ -192,17 +192,17 @@ const ARCHITECTURES: ArchitectureSpec[] = [
     subtitle: "JSON-RPC 2.0 discovery, schema validation, execution & eval suite",
     overallStatus: "EXPERIMENTED",
     scopeNote:
-      "Reflects `/api/lab/mcp` and `ai-engineering/mcp_server/server.py`, verified by the reproducible 13/13 eval suite.",
+      "Reflects `/api/lab/mcp` and `ai-engineering/mcp_server/server.py`, checked with synthetic fixture smoke tests.",
     nodes: [
       { label: "MCP Client", sublabel: "Eval / UI Caller", tone: "slate", status: "IMPLEMENTED" },
       { label: "JSON-RPC 2.0", sublabel: "tools/list · call", tone: "indigo", status: "IMPLEMENTED" },
       { label: "Schema Guard", sublabel: "Allowlist Check", tone: "coral", status: "IMPLEMENTED" },
       { label: "Tool Handler", sublabel: "Deterministic", tone: "teal", status: "IMPLEMENTED" },
-      { label: "Eval Suite", sublabel: "13/13 Verified", tone: "indigo", status: "IMPLEMENTED" },
+      { label: "Fixture Checks", sublabel: "Synthetic Smoke", tone: "indigo", status: "EXPERIMENTED" },
     ],
     realComponents: [
       "Stateless JSON-RPC 2.0 server route (`/api/lab/mcp`) and Python reference server",
-      "Reproducible 13/13 test suite (`ai-engineering/eval_suite/run_eval.py`)",
+      "Local synthetic fixture smoke tests (`ai-engineering/eval_suite/run_eval.py`)",
     ],
     conceptualOrDemo: [
       "Long-lived stdio/SSE MCP transport sessions omitted for serverless Vercel compatibility",
