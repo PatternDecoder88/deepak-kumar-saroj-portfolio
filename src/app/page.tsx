@@ -1,0 +1,25 @@
+import AboutSection from "@/components/AboutSection";
+import ContactSection from "@/components/ContactSection";
+import EducationSection from "@/components/EducationSection";
+import ExperienceSection from "@/components/ExperienceSection";
+import ExpertiseSection from "@/components/ExpertiseSection";
+import HeroSection from "@/components/HeroSection";
+import Navbar from "@/components/Navbar";
+import ProjectsSection from "@/components/ProjectsSection";
+
+export default function HomePage() {
+  return (
+    <div className="min-h-screen flex flex-col bg-canvas text-ink">
+      <Navbar />
+      <main id="main-content" className="flex-1">
+        <HeroSection />
+        <AboutSection />
+        <ExpertiseSection />
+        <ProjectsSection />
+        <ExperienceSection />
+        <EducationSection />
+      </main>
+      <ContactSection />
+    </div>
+  );
+}
