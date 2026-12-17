@@ -11,20 +11,20 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #faf9f6;
-    color: #0f1b2d;
+    background-color: #fbfbf8;
+    color: #0b1526;
   }
 
   body {
-    background-color: #faf9f6;
-    color: #0f1b2d;
+    background-color: #fbfbf8;
+    color: #0b1526;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
   }
 
   ::selection {
-    background-color: #e6f4f4;
+    background-color: #e4f3f3;
     color: #095b5e;
   }
 
@@ -34,9 +34,100 @@
   }
 }
 
+/* Light-first frosted glass surfaces */
+.glass-nav {
+  background: rgba(251, 251, 248, 0.78);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  border: 1px solid rgba(210, 205, 192, 0.75);
+  box-shadow: 0 8px 28px -8px rgba(11, 21, 38, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid rgba(229, 226, 217, 0.92);
+  box-shadow: 0 12px 36px -12px rgba(11, 21, 38, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(210, 205, 192, 0.8);
+  box-shadow: 0 4px 14px -4px rgba(11, 21, 38, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Subtle editorial grid & pearl aura */
+.editorial-grid {
+  background-image:
+    radial-gradient(circle at 82% 18%, rgba(13, 115, 119, 0.075), transparent 42%),
+    radial-gradient(circle at 14% 72%, rgba(29, 91, 155, 0.065), transparent 45%),
+    linear-gradient(to right, rgba(11, 21, 38, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 21, 38, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+}
+
+.contact-aura {
+  background-image:
+    radial-gradient(circle at 12% 20%, rgba(13, 115, 119, 0.09), transparent 48%),
+    radial-gradient(circle at 88% 80%, rgba(29, 91, 155, 0.09), transparent 48%);
+}
+
+/* Subtle SVG/CSS telemetry & wave animations */
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+@keyframes scanBeam {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(38px);
+  }
+}
+
+.animate-dash-flow {
+  animation: dashFlow 2.6s linear infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-scan-beam {
+  animation: scanBeam 2.8s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .animate-dash-flow,
+  .animate-pulse-ring,
+  .animate-scan-beam {
+    animation: none !important;
   }
 
   *,
@@ -47,10 +138,4 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-.editorial-grid {
-  background-image: linear-gradient(to right, rgba(15, 27, 45, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 27, 45, 0.04) 1px, transparent 1px);
-  background-size: 36px 36px;
 }

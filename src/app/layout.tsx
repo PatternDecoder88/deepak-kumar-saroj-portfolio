@@ -7,7 +7,7 @@ const siteUrl =
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: `${PROFILE.name} | ${PROFILE.headlineTag}`,
+  title: `${PROFILE.name} | ${PROFILE.positioning}`,
   description: PROFILE.supportingParagraph,
   keywords: [
     "Deepak Kumar Saroj",
@@ -25,8 +25,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     url: siteUrl,
-    title: `${PROFILE.name} — ${PROFILE.headlineTag}`,
-    description: PROFILE.intro,
+    title: `${PROFILE.name} — ${PROFILE.positioning}`,
+    description: PROFILE.supportingMessage,
     siteName: PROFILE.name,
     images: [
       {
@@ -39,8 +39,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${PROFILE.name} — ${PROFILE.headlineTag}`,
-    description: PROFILE.intro,
+    title: `${PROFILE.name} — ${PROFILE.positioning}`,
+    description: PROFILE.supportingMessage,
     images: [PROFILE.portraitPath],
   },
   robots: {
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FAF9F6",
+  themeColor: "#FBFBF8",
   width: "device-width",
   initialScale: 1,
 };
@@ -64,7 +64,7 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "Person",
     name: PROFILE.name,
-    jobTitle: PROFILE.headlineTag,
+    jobTitle: PROFILE.positioning,
     description: PROFILE.supportingParagraph,
     email: `mailto:${PROFILE.email}`,
     telephone: PROFILE.phone,

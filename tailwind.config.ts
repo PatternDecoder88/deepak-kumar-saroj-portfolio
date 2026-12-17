@@ -9,26 +9,31 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        canvas: "#FAF9F6",
+        canvas: "#FBFBF8",
+        pearl: "#F7F6F1",
         surface: "#FFFFFF",
-        "surface-muted": "#F3F1EB",
+        "surface-muted": "#F2F0E9",
         ink: {
-          DEFAULT: "#0F1B2D",
+          DEFAULT: "#0B1526",
           secondary: "#334155",
           muted: "#64748B",
         },
         teal: {
           accent: "#0D7377",
           hover: "#095B5E",
-          soft: "#E6F4F4",
+          soft: "#E4F3F3",
+        },
+        electric: {
+          accent: "#1D5B9B",
+          soft: "#EAF2FB",
         },
         steel: {
           accent: "#2B5B84",
           soft: "#EBF2F7",
         },
         border: {
-          DEFAULT: "#E5E2DA",
-          strong: "#D4CFC4",
+          DEFAULT: "#E5E2D9",
+          strong: "#D2CDC0",
         },
       },
       fontFamily: {
@@ -37,9 +42,12 @@ const config: Config = {
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       boxShadow: {
-        subtle: "0 1px 2px rgba(15, 27, 45, 0.04)",
-        card: "0 4px 20px -4px rgba(15, 27, 45, 0.06), 0 1px 3px rgba(15, 27, 45, 0.04)",
-        elevated: "0 12px 32px -8px rgba(15, 27, 45, 0.10), 0 2px 6px rgba(15, 27, 45, 0.04)",
+        subtle: "0 1px 2px rgba(11, 21, 38, 0.04)",
+        card: "0 6px 24px -6px rgba(11, 21, 38, 0.07), 0 1px 3px rgba(11, 21, 38, 0.04)",
+        glass:
+          "0 12px 36px -10px rgba(11, 21, 38, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.85)",
+        elevated:
+          "0 20px 48px -14px rgba(11, 21, 38, 0.14), 0 4px 12px rgba(11, 21, 38, 0.05)",
       },
     },
   },
