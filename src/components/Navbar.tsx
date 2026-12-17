@@ -6,11 +6,12 @@ import { ArrowUpRight, Download, Menu, X } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 
 const NAV_ITEMS = [
-  { id: "about", label: "About" },
-  { id: "expertise", label: "Technologies" },
+  { id: "ai-lab", label: "AI Lab" },
+  { id: "ecosystem", label: "Ecosystem" },
   { id: "projects", label: "Projects" },
-  { id: "experience", label: "Experience" },
-  { id: "education", label: "Education" },
+  { id: "roadmap", label: "Roadmap" },
+  { id: "expertise", label: "Skills" },
+  { id: "about", label: "About" },
 ];
 
 export default function Navbar() {
@@ -83,7 +84,7 @@ export default function Navbar() {
                 <a
                   key={item.id}
                   href={`#${item.id}`}
-                  className={`relative px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                  className={`relative px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                     isActive ? "text-ink" : "text-ink-secondary hover:text-ink"
                   }`}
                 >

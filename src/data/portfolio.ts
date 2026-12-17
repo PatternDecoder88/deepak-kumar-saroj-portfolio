@@ -65,12 +65,14 @@ export interface EducationItem {
 export const PROFILE = {
   name: "Deepak Kumar Saroj",
   initials: "DS",
-  title: "Software Developer",
+  title: "Applied AI & Software Systems Engineer",
   positioning:
-    "Software Developer | Mobile Applications | Backend Engineering | IoT | Applied AI",
-  headline: "Engineering software that connects the digital world with the real one.",
+    "Applied AI & Software Systems Engineer — Mobile, Backend, Agentic AI & IoT",
+  supportingIdentity:
+    "Mobile Applications | Backend Engineering | Agentic AI | IoT | Real-Time Systems",
+  headline: "Engineering intelligence. Connecting the real world.",
   supportingMessage:
-    "I build mobile applications, backend systems, connected hardware experiences and intelligent software for real-world operations.",
+    "I build intelligent software systems across AI, mobile, backend infrastructure and IoT.",
   supportingParagraph:
     "Hands-on experience across native Android (Java), cross-platform React Native (Expo), and Python backend services (FastAPI, Flask)—delivering real-time GPS fleet platforms, MQTT and TCP/IP data pipelines, BLE and UART hardware tools, enterprise POS apps, and LLM tool-calling assistants.",
   email: "deepaksaroj8850@gmail.com",
@@ -329,8 +331,102 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: "siwi-gps",
+    id: "siwi-ai",
     number: "01",
+    name: "SIWI AI Fleet Intelligence Assistant",
+    shortName: "SIWI AI Fleet Assistant",
+    category: "Applied AI / Backend Engineering",
+    filterGroup: "ai",
+    status: "Internal Enterprise Backend · SIWI",
+    role: "Backend & Applied AI Developer",
+    overview:
+      "A dedicated Python and FastAPI conversational AI backend using LLM tool-calling workflows to retrieve live vehicle status, trip summaries, and fleet records from MongoDB and GPS services.",
+    problem:
+      "Operations staff needed fast answers about vehicle status and trip history in plain language instead of manually filtering multiple tracking screens.",
+    approach:
+      "Architected an isolated FastAPI service where the LLM never guesses operational state—instead, it selects registered Python tool handlers that query MongoDB and existing GPS tracking services directly.",
+    challenges: [
+      "Ensuring natural-language fleet queries map reliably to deterministic backend database and GPS service calls.",
+      "Keeping the conversational AI service cleanly decoupled from core GPS ingestion while sharing live operational data.",
+    ],
+    whatIDeveloped: [
+      "Built a separate Python and FastAPI conversational AI backend connected to MongoDB and existing GPS tracking services.",
+      "Implemented structured LLM tool-calling workflows to handle vehicle-status queries, trip summaries, and fleet lookups.",
+      "Formatted retrieved operational records into structured, grounded natural-language responses.",
+    ],
+    outcome:
+      "Existing Production Scope: Internal FastAPI + MongoDB + LLM tool-calling backend at SIWI answering live vehicle-status and trip-history queries. Proposed Architectural Evolution: Adding RAG grounding over fleet SOPs, an MCP tool server layer, and structured evaluation tracing.",
+    technologies: [
+      "Python",
+      "FastAPI",
+      "MongoDB",
+      "LLM Integration",
+      "Tool Calling",
+      "REST APIs",
+    ],
+    architectureLabel: "LLM Tool-Calling Pipeline",
+    architectureNote:
+      "Conceptual architectural walkthrough of the backend pipeline. Internal enterprise service—not a public live endpoint.",
+    architectureSteps: [
+      {
+        id: "question",
+        label: "User Question",
+        sublabel: "Natural language",
+        protocol: "REST API",
+        detail:
+          "Operator asks a fleet question such as current vehicle status or recent trip history.",
+      },
+      {
+        id: "llm",
+        label: "LLM Orchestration",
+        sublabel: "Intent parsing",
+        protocol: "LLM Integration",
+        detail:
+          "Interprets intent and extracts structured parameters like vehicle identifier or time window.",
+      },
+      {
+        id: "tool",
+        label: "Tool Selection",
+        sublabel: "Function schema",
+        protocol: "Tool Calling",
+        detail:
+          "Chooses the matching read-only backend tool rather than fabricating operational facts.",
+      },
+      {
+        id: "handlers",
+        label: "Backend Handlers",
+        sublabel: "FastAPI execution",
+        protocol: "Python · FastAPI",
+        detail:
+          "Validates parameters and runs structured queries against fleet services and MongoDB.",
+      },
+      {
+        id: "data",
+        label: "Fleet / GPS Data",
+        sublabel: "Live telemetry",
+        protocol: "MongoDB · GPS APIs",
+        detail:
+          "Returns live vehicle telemetry, trip summaries, and operational status records.",
+      },
+      {
+        id: "reply",
+        label: "Structured Response",
+        sublabel: "Grounded answer",
+        protocol: "JSON / Text",
+        detail:
+          "Synthesizes a concise, factual operational answer directly from the retrieved records.",
+      },
+    ],
+    visualTheme: "ai",
+    highlights: [
+      { label: "Architecture", value: "LLM Tool Calling" },
+      { label: "Service", value: "Python · FastAPI" },
+      { label: "Grounding", value: "MongoDB + GPS APIs" },
+    ],
+  },
+  {
+    id: "siwi-gps",
+    number: "02",
     name: "SIWI Enterprise GPS Tracking Platform",
     shortName: "SIWI GPS Platform",
     category: "Enterprise Fleet Management / Android / Backend / IoT",
@@ -415,100 +511,6 @@ export const PROJECTS: ProjectItem[] = [
       { label: "Ingestion", value: "MQTT & TCP/IP" },
       { label: "Core Stack", value: "Android · FastAPI · MongoDB" },
       { label: "Exports", value: "PDF & Excel Reports" },
-    ],
-  },
-  {
-    id: "siwi-ai",
-    number: "02",
-    name: "SIWI AI Fleet Assistant",
-    shortName: "SIWI AI Assistant",
-    category: "Applied AI / Backend Engineering",
-    filterGroup: "ai",
-    status: "Internal Enterprise Backend · SIWI",
-    role: "Backend & Applied AI Developer",
-    overview:
-      "A dedicated Python and FastAPI conversational AI backend using LLM tool-calling workflows to retrieve live vehicle status, trip summaries, and fleet records from MongoDB and GPS services.",
-    problem:
-      "Operations staff needed fast answers about vehicle status and trip history in plain language instead of manually filtering multiple tracking screens.",
-    approach:
-      "Architected an isolated FastAPI service where the LLM never guesses operational state—instead, it selects registered Python tool handlers that query MongoDB and existing GPS tracking services directly.",
-    challenges: [
-      "Ensuring natural-language fleet queries map reliably to deterministic backend database and GPS service calls.",
-      "Keeping the conversational AI service cleanly decoupled from core GPS ingestion while sharing live operational data.",
-    ],
-    whatIDeveloped: [
-      "Built a separate Python and FastAPI conversational AI backend connected to MongoDB and existing GPS tracking services.",
-      "Implemented structured LLM tool-calling workflows to handle vehicle-status queries, trip summaries, and fleet lookups.",
-      "Formatted retrieved operational records into structured, grounded natural-language responses.",
-    ],
-    outcome:
-      "Delivered as an internal enterprise AI backend at SIWI; not an independently hosted public AI product.",
-    technologies: [
-      "Python",
-      "FastAPI",
-      "MongoDB",
-      "LLM Integration",
-      "Tool Calling",
-      "REST APIs",
-    ],
-    architectureLabel: "LLM Tool-Calling Pipeline",
-    architectureNote:
-      "Conceptual architectural walkthrough of the backend pipeline. Internal enterprise service—not a public live endpoint.",
-    architectureSteps: [
-      {
-        id: "question",
-        label: "User Question",
-        sublabel: "Natural language",
-        protocol: "REST API",
-        detail:
-          "Operator asks a fleet question such as current vehicle status or recent trip history.",
-      },
-      {
-        id: "llm",
-        label: "LLM Orchestration",
-        sublabel: "Intent parsing",
-        protocol: "LLM Integration",
-        detail:
-          "Interprets intent and extracts structured parameters like vehicle identifier or time window.",
-      },
-      {
-        id: "tool",
-        label: "Tool Selection",
-        sublabel: "Function schema",
-        protocol: "Tool Calling",
-        detail:
-          "Chooses the matching read-only backend tool rather than fabricating operational facts.",
-      },
-      {
-        id: "handlers",
-        label: "Backend Handlers",
-        sublabel: "FastAPI execution",
-        protocol: "Python · FastAPI",
-        detail:
-          "Validates parameters and runs structured queries against fleet services and MongoDB.",
-      },
-      {
-        id: "data",
-        label: "Fleet / GPS Data",
-        sublabel: "Live telemetry",
-        protocol: "MongoDB · GPS APIs",
-        detail:
-          "Returns live vehicle telemetry, trip summaries, and operational status records.",
-      },
-      {
-        id: "reply",
-        label: "Structured Response",
-        sublabel: "Grounded answer",
-        protocol: "JSON / Text",
-        detail:
-          "Synthesizes a concise, factual operational answer directly from the retrieved records.",
-      },
-    ],
-    visualTheme: "ai",
-    highlights: [
-      { label: "Architecture", value: "LLM Tool Calling" },
-      { label: "Service", value: "Python · FastAPI" },
-      { label: "Grounding", value: "MongoDB + GPS APIs" },
     ],
   },
   {
