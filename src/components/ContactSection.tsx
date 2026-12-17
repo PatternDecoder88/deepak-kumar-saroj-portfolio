@@ -41,7 +41,7 @@ export default function ContactSection() {
     <footer id="contact" className="relative bg-canvas contact-aura pt-20 sm:pt-28 pb-12">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <div className="flex items-center gap-3 mb-4">
-          <span className="font-mono text-xs text-teal-accent font-semibold">06</span>
+          <span className="font-mono text-xs text-teal-accent font-semibold">09</span>
           <span className="h-px w-8 bg-border-strong" aria-hidden="true" />
           <span className="font-mono text-xs uppercase tracking-[0.2em] text-ink-muted">
             Contact

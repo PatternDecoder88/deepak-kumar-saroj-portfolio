@@ -908,7 +908,7 @@ export const EDUCATION: EducationItem[] = [
     highlight: true,
   },
   {
-    degree: "B.Sc. in Data Science and Applications",
+    degree: "BS in Data Science and Applications",
     institution: "Indian Institute of Technology (IIT) Madras",
     status: "Nov 2023 – Present (Pursuing)",
     highlight: true,

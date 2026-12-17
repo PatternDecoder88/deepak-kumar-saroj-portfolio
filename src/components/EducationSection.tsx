@@ -6,7 +6,7 @@ export default function EducationSection() {
     <section id="education" className="py-20 sm:py-28 border-b border-border bg-surface">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <div className="flex items-center gap-3 mb-4">
-          <span className="font-mono text-xs text-teal-accent font-semibold">05</span>
+          <span className="font-mono text-xs text-teal-accent font-semibold">08</span>
           <span className="h-px w-8 bg-border-strong" aria-hidden="true" />
           <span className="font-mono text-xs uppercase tracking-[0.2em] text-ink-muted">
             Education &amp; Certifications
