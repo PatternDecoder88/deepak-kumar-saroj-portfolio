@@ -301,14 +301,14 @@ export default function AiLabSection() {
   return (
     <section
       id="ai-lab"
-      className="py-20 sm:py-28 bg-[#080809] text-slate-100 border-b border-white/10 relative overflow-hidden"
+      className="py-20 sm:py-28 bg-gradient-to-br from-[#0F172A] via-[#131C35] to-[#172544] text-slate-100 border-y border-slate-800/80 relative overflow-hidden"
     >
       {/* Subtle controlled dark-lab radial glow */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           backgroundImage:
-            "radial-gradient(circle at 18% 15%, rgba(255,77,41,0.12), transparent 44%), radial-gradient(circle at 86% 80%, rgba(29,91,155,0.20), transparent 46%)",
+            "radial-gradient(circle at 18% 15%, rgba(99,102,241,0.22), transparent 44%), radial-gradient(circle at 86% 80%, rgba(29,91,155,0.20), transparent 46%)",
         }}
         aria-hidden="true"
       />
@@ -317,7 +317,7 @@ export default function AiLabSection() {
         {/* Section Eyebrow */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div className="flex items-center gap-3">
-            <span className="font-mono text-xs text-teal-300 font-semibold">01</span>
+            <span className="font-mono text-xs text-teal-300 font-semibold">03</span>
             <span className="h-px w-8 bg-slate-600" aria-hidden="true" />
             <span className="font-mono text-xs uppercase tracking-[0.2em] text-slate-400">
               AI Engineering Lab

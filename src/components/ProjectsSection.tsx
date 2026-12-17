@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Layers } from "lucide-react";
 import { PROJECTS, type ProjectItem } from "@/data/portfolio";
 import ProjectCaseStudyModal from "@/components/ProjectCaseStudyModal";
@@ -14,9 +15,19 @@ const FILTERS = [
   { id: "iot", label: "IoT & Hardware" },
 ];
 
+const ACCENT_CYCLE = [
+  "text-indigo-700 bg-indigo-50 border-indigo-200/80",
+  "text-teal-700 bg-teal-50 border-teal-200/80",
+  "text-orange-700 bg-orange-50 border-orange-200/80",
+  "text-blue-700 bg-blue-50 border-blue-200/80",
+  "text-violet-700 bg-violet-50 border-violet-200/80",
+  "text-emerald-700 bg-emerald-50 border-emerald-200/80",
+];
+
 export default function ProjectsSection() {
   const [filter, setFilter] = useState("all");
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   const visibleProjects =
     filter === "all" ? PROJECTS : PROJECTS.filter((p) => p.filterGroup === filter);
@@ -24,146 +35,142 @@ export default function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="py-20 sm:py-28 bg-[#080809] border-b border-white/10"
+      className="py-20 sm:py-28 bg-[#FAF9F6] border-b border-slate-200/80"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        {/* Top Editorial Row matching video 0:10 */}
+        {/* Editorial Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
           <div className="lg:col-span-6">
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#FF4D29] mb-2">
-              SELECTED WORK
+            <p className="font-mono text-xs uppercase tracking-[0.22em] text-indigo-700 font-semibold mb-2">
+              01 · Selected Work
             </p>
-            <h2 className="font-condensed text-5xl sm:text-6xl lg:text-7xl leading-[0.94] uppercase tracking-tight text-white">
-              WORK THAT
-              <br />
-              <span className="text-[#FF4D29]">SHIPS.</span>
+            <h2 className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-950 leading-[1.06]">
+              Work that{" "}
+              <span className="bg-gradient-to-r from-indigo-700 to-teal-600 bg-clip-text text-transparent">
+                ships.
+              </span>
             </h2>
           </div>
 
-          <div className="lg:col-span-6 flex flex-col gap-5">
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-              Production systems at SIWI and ATM Infotech, plus open-source Android and React
-              Native platforms. Every project below is backed by real architecture, code, and
-              verifiable operational workflows.
+          <div className="lg:col-span-6">
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Production platforms engineered at SIWI and ATM Infotech alongside open-source Android
+              and React Native repositories. Open any project for its interactive architecture
+              walkthrough and technical breakdown.
             </p>
-
-            <div className="grid grid-cols-3 gap-3 border-t border-white/10 pt-4">
-              <div>
-                <p className="font-condensed text-3xl text-white">06.</p>
-                <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
-                  Projects
-                </p>
-              </div>
-              <div>
-                <p className="font-condensed text-3xl text-[#FF4D29]">03.</p>
-                <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
-                  Live AI APIs
-                </p>
-              </div>
-              <div>
-                <p className="font-condensed text-3xl text-white">10.</p>
-                <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
-                  Tech Domains
-                </p>
-              </div>
-            </div>
           </div>
         </div>
 
-        {/* Filter Bar */}
+        {/* Smooth Animated Filter Pills */}
         <div className="flex flex-wrap gap-2 mb-8">
-          {FILTERS.map((f) => (
-            <button
-              key={f.id}
-              type="button"
-              onClick={() => setFilter(f.id)}
-              className={`px-3.5 py-1.5 rounded-md font-mono text-xs uppercase tracking-wider border transition-colors ${
-                filter === f.id
-                  ? "bg-[#FF4D29] text-white border-[#FF4D29]"
-                  : "bg-[#101013] text-slate-400 border-white/10 hover:border-white/25 hover:text-white"
-              }`}
-            >
-              {f.label}
-            </button>
-          ))}
+          {FILTERS.map((f) => {
+            const active = filter === f.id;
+            return (
+              <button
+                key={f.id}
+                type="button"
+                onClick={() => setFilter(f.id)}
+                className={`relative px-4 py-2 rounded-full text-xs font-semibold transition-all border ${
+                  active
+                    ? "bg-slate-900 text-white border-slate-900 shadow-sm"
+                    : "bg-white text-slate-600 border-slate-200 hover:border-indigo-300 hover:text-indigo-700"
+                }`}
+              >
+                {f.label}
+              </button>
+            );
+          })}
         </div>
 
-        {/* 2-Column Obsidian Editorial Cards (Exact video 0:13–0:19 structure) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {visibleProjects.map((project) => (
-            <article
-              key={project.id}
-              className="group rounded-xl bg-[#101013] border border-white/10 hover:border-[#FF4D29]/60 transition-all p-6 sm:p-7 flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-start justify-between gap-3 mb-4">
-                  <span className="font-condensed text-4xl sm:text-5xl text-[#FF4D29] leading-none">
-                    {project.number}
-                  </span>
-                  <span className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded bg-white/5 border border-white/10 text-slate-300 text-right">
-                    {project.status}
-                  </span>
-                </div>
+        {/* 2-Column Luminous White Cards with Silky Spring Transitions */}
+        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <AnimatePresence mode="popLayout">
+            {visibleProjects.map((project, idx) => {
+              const badgeStyle = ACCENT_CYCLE[idx % ACCENT_CYCLE.length];
+              return (
+                <motion.article
+                  key={project.id}
+                  layout
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 18, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.97 }}
+                  whileHover={prefersReducedMotion ? undefined : { y: -5 }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  className="group rounded-2xl bg-white border border-slate-200/90 hover:border-indigo-300 hover:shadow-elevated shadow-card transition-all p-6 sm:p-7 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-3 mb-4">
+                      <span
+                        className={`font-mono text-xs font-bold px-2.5 py-1 rounded-lg border ${badgeStyle}`}
+                      >
+                        PROJECT {project.number}
+                      </span>
+                      <span className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-50 border border-slate-200 text-slate-600">
+                        {project.status}
+                      </span>
+                    </div>
 
-                <h3 className="font-condensed text-2xl sm:text-3xl tracking-wide text-white uppercase leading-tight group-hover:text-[#FF4D29] transition-colors">
-                  {project.name}
-                </h3>
+                    <h3 className="font-display text-xl sm:text-2xl font-bold text-slate-950 group-hover:text-indigo-700 transition-colors leading-snug">
+                      {project.name}
+                    </h3>
 
-                <p className="mt-2.5 text-sm text-slate-300 leading-relaxed">
-                  {project.overview}
-                </p>
+                    <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">
+                      {project.overview}
+                    </p>
 
-                <ul className="mt-4 space-y-2 border-t border-white/10 pt-4">
-                  {project.whatIDeveloped.slice(0, 3).map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-2.5 text-xs sm:text-[13px] text-slate-400 leading-relaxed"
-                    >
-                      <span className="text-[#FF4D29] font-mono shrink-0 mt-0.5">—</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                    <ul className="mt-4 space-y-2 border-t border-slate-100 pt-4">
+                      {project.whatIDeveloped.slice(0, 3).map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-2.5 text-xs sm:text-[13px] text-slate-600 leading-relaxed"
+                        >
+                          <span className="w-1.5 h-1.5 rounded-full bg-teal-500 shrink-0 mt-1.5" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
 
-              <div className="mt-6 pt-4 border-t border-white/10 flex flex-col gap-4">
-                <div className="flex flex-wrap gap-1.5">
-                  {project.technologies.slice(0, 6).map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2 py-0.5 rounded bg-black/50 border border-white/10 font-mono text-[10px] text-slate-300"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+                  <div className="mt-6 pt-4 border-t border-slate-100 flex flex-col gap-4">
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.technologies.slice(0, 6).map((tech) => (
+                        <span
+                          key={tech}
+                          className="px-2.5 py-0.5 rounded-md bg-slate-50 border border-slate-200/80 font-mono text-[11px] text-slate-700"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
 
-                <div className="flex items-center justify-between gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setActiveProject(project)}
-                    className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-white hover:text-[#FF4D29] transition-colors"
-                  >
-                    <Layers className="w-3.5 h-3.5 text-[#FF4D29]" aria-hidden="true" />
-                    <span>Architecture &amp; Case Study</span>
-                  </button>
+                    <div className="flex items-center justify-between gap-3">
+                      <button
+                        type="button"
+                        onClick={() => setActiveProject(project)}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-700 hover:text-indigo-900 transition-colors"
+                      >
+                        <Layers className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Architecture &amp; Case Study</span>
+                      </button>
 
-                  {project.githubUrl && (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-mono text-xs uppercase tracking-wider text-slate-400 hover:text-[#FF4D29] transition-colors"
-                    >
-                      <span>GitHub</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </a>
-                  )}
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+                      {project.githubUrl && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-teal-700 transition-colors"
+                        >
+                          <span>GitHub</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </motion.article>
+              );
+            })}
+          </AnimatePresence>
+        </motion.div>
       </div>
 
       <ProjectCaseStudyModal

@@ -12,61 +12,90 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #080809;
-    color: #f8fafc;
-    color-scheme: dark;
+    background-color: #faf9f6;
+    color: #0f172a;
+    color-scheme: light;
   }
 
   body {
-    background-color: #080809;
-    color: #f8fafc;
+    background-color: #faf9f6;
+    color: #0f172a;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
   }
 
   ::selection {
-    background-color: #ff4d29;
-    color: #ffffff;
+    background-color: #e0e7ff;
+    color: #312e81;
   }
 
   :focus-visible {
-    outline: 2px solid #ff4d29;
+    outline: 2px solid #4338ca;
     outline-offset: 2px;
   }
 }
 
+/* Premium frosted light-glass surfaces */
 .glass-nav {
-  background: rgba(14, 14, 17, 0.82);
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.75);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 12px 32px -10px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 .glass-panel {
-  background: rgba(16, 16, 19, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 16px 40px -14px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 .glass-pill {
-  background: rgba(20, 20, 24, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  box-shadow: 0 6px 20px -6px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.96);
 }
 
-.editorial-grid {
+/* Rich luminous studio aurora backdrop */
+.hero-aurora {
+  background-color: #faf9f6;
   background-image:
-    radial-gradient(circle at 50% 30%, rgba(255, 77, 41, 0.12), transparent 52%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  background-size: 100% 100%, 48px 48px, 48px 48px;
+    radial-gradient(circle at 72% 34%, rgba(99, 102, 241, 0.16), transparent 44%),
+    radial-gradient(circle at 84% 72%, rgba(13, 148, 136, 0.14), transparent 42%),
+    radial-gradient(circle at 18% 22%, rgba(249, 115, 22, 0.09), transparent 44%),
+    linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
 }
 
-@keyframes dashFlow {
-  to {
-    stroke-dashoffset: -48;
+.contact-aurora {
+  background-color: #f3f5fa;
+  background-image:
+    radial-gradient(circle at 14% 24%, rgba(99, 102, 241, 0.12), transparent 46%),
+    radial-gradient(circle at 86% 76%, rgba(13, 148, 136, 0.12), transparent 46%);
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
   }
 }
 
@@ -85,39 +114,16 @@
   }
 }
 
-@keyframes scanBeam {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(38px);
-  }
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
 }
 
-@keyframes marqueeScroll {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-dash-flow {
-  animation: dashFlow 2.6s linear infinite;
+.animate-marquee {
+  animation: marqueeScroll 32s linear infinite;
 }
 
 .animate-pulse-ring {
   animation: pulseRing 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-}
-
-.animate-scan-beam {
-  animation: scanBeam 2.8s ease-in-out infinite;
-}
-
-.animate-marquee {
-  animation: marqueeScroll 30s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -125,10 +131,9 @@
     scroll-behavior: auto;
   }
 
-  .animate-dash-flow,
-  .animate-pulse-ring,
-  .animate-scan-beam,
-  .animate-marquee {
+  .animate-float-slow,
+  .animate-marquee,
+  .animate-pulse-ring {
     animation: none !important;
   }
 

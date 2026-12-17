@@ -12,27 +12,27 @@ import TrackRecordSection from "@/components/TrackRecordSection";
 export default function HomePage() {
   return (
     <AgenticBuildLayer>
-      <div className="min-h-screen flex flex-col bg-[#080809] text-slate-100">
+      <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-slate-900">
         <Navbar />
         <main id="main-content" className="flex-1">
-          <AgenticReveal agentLabel="Layout" accentColor="#FF4D29" specTag="HERO · PORTFOLIO">
+          <AgenticReveal agentLabel="Layout" accentColor="#4338CA" specTag="HERO · STUDIO">
             <HeroSection />
           </AgenticReveal>
-          <AgenticReveal agentLabel="Backend" accentColor="#FF4D29" specTag="WORK THAT SHIPS · 06">
+          <AgenticReveal agentLabel="Backend" accentColor="#0D9488" specTag="WORK · 06 SYSTEMS">
             <ProjectsSection />
           </AgenticReveal>
           <TechMarquee />
-          <AgenticReveal agentLabel="Mobile" accentColor="#D97706" specTag="TRACK RECORD">
+          <AgenticReveal agentLabel="Mobile" accentColor="#EA580C" specTag="TRACK RECORD">
             <TrackRecordSection />
           </AgenticReveal>
-          <AgenticReveal agentLabel="AI-Ops" accentColor="#0D9488" specTag="LIVE AI LAB · 3 APIS">
+          <AgenticReveal agentLabel="AI-Ops" accentColor="#2563EB" specTag="AI LAB · 3 LIVE APIS">
             <AiLabSection />
           </AgenticReveal>
-          <AgenticReveal agentLabel="Type" accentColor="#7C3AED" specTag="ABOUT · EDUCATION · SKILLS">
+          <AgenticReveal agentLabel="Type" accentColor="#7C3AED" specTag="ABOUT · EDUCATION">
             <AboutBentoSection />
           </AgenticReveal>
         </main>
-        <AgenticReveal agentLabel="Layout" accentColor="#FF4D29" specTag="CONTACT · SHIP IT">
+        <AgenticReveal agentLabel="Layout" accentColor="#4338CA" specTag="CONTACT">
           <ContactSection />
         </AgenticReveal>
       </div>

@@ -1,184 +1,266 @@
 "use client";
 
+import { useRef } from "react";
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Download, Github, Linkedin } from "lucide-react";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import {
+  ArrowRight,
+  Cpu,
+  Download,
+  Github,
+  Linkedin,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 
 const HERO_METRICS = [
-  { value: "06", label: "SHIPPED SYSTEMS" },
-  { value: "02", label: "PRODUCTION ROLES" },
-  { value: "13/13", label: "AI EVAL PASS RATE" },
+  { value: "06", label: "Shipped Systems", accent: "text-indigo-700" },
+  { value: "02", label: "Production Roles", accent: "text-teal-600" },
+  { value: "13/13", label: "AI Eval Pass", accent: "text-orange-600" },
 ];
 
 export default function HeroSection() {
+  const stageRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
+
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [5, -5]), {
+    stiffness: 180,
+    damping: 22,
+  });
+  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-6, 6]), {
+    stiffness: 180,
+    damping: 22,
+  });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (prefersReducedMotion || !stageRef.current) return;
+    const rect = stageRef.current.getBoundingClientRect();
+    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
+    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
 
   return (
     <section
       id="hero"
-      className="relative min-h-[92vh] flex flex-col justify-between bg-[#080809] border-b border-white/10 overflow-hidden pt-24 sm:pt-28 pb-10"
+      className="relative hero-aurora border-b border-slate-200/80 overflow-hidden pt-24 sm:pt-28 pb-16 sm:pb-24"
     >
-      {/* Subtle radial vermilion glow behind portrait */}
+      {/* Subtle Giant Editorial Backdrop Typography */}
       <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 52% 46%, rgba(255, 77, 41, 0.16), transparent 50%)",
-        }}
-        aria-hidden="true"
-      />
-
-      {/* Giant Edge-to-Edge Vermilion PORTFOLIO Backdrop (Exact Video Signature) */}
-      <div
-        className="pointer-events-none select-none absolute top-16 sm:top-14 left-1/2 -translate-x-1/2 w-full text-center overflow-hidden z-0"
+        className="pointer-events-none select-none absolute top-14 sm:top-10 left-1/2 -translate-x-1/2 w-full text-center overflow-hidden z-0"
         aria-hidden="true"
       >
-        <span className="font-condensed text-[26vw] sm:text-[22vw] lg:text-[250px] leading-[0.86] tracking-[-0.02em] text-[#FF4D29] opacity-90 uppercase whitespace-nowrap block">
+        <span className="font-condensed text-[24vw] sm:text-[18vw] lg:text-[210px] leading-[0.88] tracking-[-0.02em] text-indigo-950/[0.045] uppercase whitespace-nowrap block">
           PORTFOLIO
         </span>
       </div>
 
-      {/* Main 3-Column Editorial Stage */}
-      <div className="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-8 my-auto pt-8 sm:pt-14">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-end">
-          {/* Left Identity Column */}
+      <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          {/* Left Editorial Identity Column */}
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5 flex flex-col pb-4"
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-6 flex flex-col"
           >
-            <p className="font-mono text-xs sm:text-sm text-slate-300 tracking-wide mb-2">
-              Hello, I&apos;m
+            <div className="inline-flex items-center gap-2.5 self-start px-3.5 py-1.5 rounded-full glass-pill text-xs font-mono text-slate-700 mb-5">
+              <span className="relative flex h-2 w-2" aria-hidden="true">
+                <span className="animate-pulse-ring absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+              </span>
+              <span>Applied AI &amp; Software Systems Engineer · SIWI</span>
+            </div>
+
+            <p className="font-mono text-xs sm:text-[13px] uppercase tracking-[0.22em] text-indigo-700 font-semibold">
+              {PROFILE.name}
             </p>
 
-            <h1 className="font-condensed text-5xl sm:text-6xl lg:text-[72px] leading-[0.94] tracking-tight text-white uppercase">
-              DEEPAK
+            <h1 className="mt-3 font-display text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-tight text-slate-950 leading-[1.04]">
+              Engineering{" "}
+              <span className="bg-gradient-to-r from-indigo-700 via-teal-600 to-orange-600 bg-clip-text text-transparent">
+                intelligence.
+              </span>
               <br />
-              KUMAR SAROJ.
+              Connecting the real world.
             </h1>
 
-            <p className="mt-3 font-condensed text-xl sm:text-2xl tracking-wide text-[#FF4D29] uppercase leading-tight">
-              APPLIED AI &amp; SOFTWARE SYSTEMS ENGINEER
+            <p className="mt-4 text-base sm:text-lg text-slate-700 leading-relaxed max-w-xl">
+              I build intelligent software systems across{" "}
+              <span className="font-semibold text-slate-900">
+                AI tool calling, native Android, React Native, FastAPI backends, and real-time GPS
+                &amp; IoT hardware
+              </span>
+              —currently shipping production systems at SIWI while pursuing BS in Data Science at
+              IIT Madras.
             </p>
 
-            <p className="mt-4 text-sm sm:text-[15px] text-slate-300 leading-relaxed max-w-md">
-              I build intelligent software systems across AI tool calling, native Android, React
-              Native, FastAPI backends, and real-time GPS &amp; IoT hardware—currently engineering
-              production systems at SIWI while pursuing BS in Data Science at IIT Madras.
-            </p>
-
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <a
+            {/* Primary CTAs */}
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <motion.a
+                whileHover={prefersReducedMotion ? undefined : { y: -2 }}
+                whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
                 href="#projects"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#FF4D29] text-white font-mono text-xs font-semibold uppercase tracking-wider hover:bg-[#e63e1c] transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-indigo-700 to-indigo-600 text-white text-sm font-semibold hover:from-indigo-800 hover:to-indigo-700 transition-all shadow-card"
               >
-                <span>View Work</span>
-                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </a>
+                <span>View Selected Work</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </motion.a>
 
-              <a
+              <motion.a
+                whileHover={prefersReducedMotion ? undefined : { y: -2 }}
+                whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
                 href="#ai-lab"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-white/5 border border-white/15 text-slate-200 font-mono text-xs uppercase tracking-wider hover:border-[#FF4D29] hover:text-white transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-3 rounded-xl glass-pill text-slate-800 text-sm font-semibold hover:border-teal-500 hover:text-teal-700 transition-all"
               >
-                <span>Open AI Lab</span>
-              </a>
+                <Sparkles className="w-4 h-4 text-teal-600" aria-hidden="true" />
+                <span>Interactive AI Lab</span>
+              </motion.a>
 
               <a
                 href={PROFILE.resumePath}
                 download="Deepak_Kumar_Saroj_Resume.pdf"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-md border border-white/10 text-slate-400 font-mono text-xs hover:text-white hover:border-white/25 transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl bg-white/80 border border-slate-200 text-slate-700 text-sm font-medium hover:border-slate-300 hover:text-slate-950 transition-colors"
               >
-                <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                <Download className="w-4 h-4" aria-hidden="true" />
                 <span>Resume</span>
               </a>
             </div>
-          </motion.div>
 
-          {/* Center Editorial Portrait Column */}
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5 flex justify-center"
-          >
-            <div className="relative w-64 sm:w-72 lg:w-[330px] aspect-[4/5] rounded-2xl overflow-hidden border border-white/15 bg-[#101013] shadow-elevated">
-              <Image
-                src={PROFILE.portraitPath}
-                alt="Deepak Kumar Saroj — Applied AI & Software Systems Engineer"
-                fill
-                priority
-                sizes="(max-width: 768px) 280px, 340px"
-                className="object-cover object-top contrast-105 brightness-95"
-              />
-              {/* Seamless bottom obsidian fade matching video framing */}
-              <div
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#080809] via-[#080809]/65 to-transparent"
-                aria-hidden="true"
-              />
-              <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between font-mono text-[10px] text-slate-300">
-                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-black/70 border border-white/15">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
-                  SIWI · SYSTEMS
-                </span>
-                <span className="px-2 py-0.5 rounded bg-black/70 border border-white/15 text-[#FF4D29]">
-                  LIVE BUILD
-                </span>
+            {/* Verified Metrics Strip + Socials */}
+            <div className="mt-8 pt-6 border-t border-slate-200/90 flex flex-wrap items-center justify-between gap-6">
+              <div className="flex items-center gap-6 sm:gap-8">
+                {HERO_METRICS.map((m) => (
+                  <div key={m.label}>
+                    <p className={`font-display text-2xl sm:text-3xl font-extrabold leading-none ${m.accent}`}>
+                      {m.value}
+                    </p>
+                    <p className="font-mono text-[10px] uppercase tracking-wider text-slate-500 mt-1">
+                      {m.label}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex items-center gap-3">
+                <a
+                  href={PROFILE.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub Profile"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 hover:border-indigo-400 hover:text-indigo-700 transition-colors"
+                >
+                  <Github className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>GitHub</span>
+                </a>
+                <a
+                  href={PROFILE.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn Profile"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 hover:border-indigo-400 hover:text-indigo-700 transition-colors"
+                >
+                  <Linkedin className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>LinkedIn</span>
+                </a>
               </div>
             </div>
           </motion.div>
 
-          {/* Right Vertical Verified Metrics Column */}
+          {/* Right Column: Background-Free Cutout Portrait on Luminous Studio Stage */}
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, x: 16 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.55, delay: 0.14 }}
-            className="lg:col-span-2 flex lg:flex-col justify-between lg:justify-end gap-5 pb-4 lg:text-right border-t lg:border-t-0 border-white/10 pt-5 lg:pt-0"
+            ref={stageRef}
+            onMouseMove={handleMouseMove}
+            onMouseLeave={() => {
+              mouseX.set(0);
+              mouseY.set(0);
+            }}
+            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.94, y: 24 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            style={{ perspective: 1100 }}
+            className="lg:col-span-6 flex items-center justify-center relative py-4"
           >
-            {HERO_METRICS.map((m) => (
-              <div key={m.label}>
-                <p className="font-condensed text-3xl sm:text-4xl text-[#FF4D29] leading-none">
-                  {m.value}
-                </p>
-                <p className="font-mono text-[10px] tracking-[0.16em] text-slate-400 uppercase mt-1">
-                  {m.label}
-                </p>
+            <motion.div
+              style={prefersReducedMotion ? undefined : { rotateX, rotateY }}
+              className="relative w-full max-w-[440px] flex items-end justify-center"
+            >
+              {/* Layered Luminous Studio Halo behind cutout portrait */}
+              <div
+                className="pointer-events-none absolute bottom-6 left-1/2 -translate-x-1/2 w-[310px] h-[310px] sm:w-[360px] sm:h-[360px] rounded-full bg-gradient-to-tr from-indigo-200/80 via-teal-100/75 to-orange-100/80 blur-2xl"
+                aria-hidden="true"
+              />
+              {/* Crisp Architectural Pedestal Ring */}
+              <div
+                className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 w-[280px] h-[280px] sm:w-[330px] sm:h-[330px] rounded-full border border-indigo-300/50 bg-gradient-to-b from-white/70 via-indigo-50/40 to-teal-50/50 shadow-glass"
+                aria-hidden="true"
+              />
+
+              {/* Background-Removed Transparent Portrait Cutout */}
+              <div className="relative z-10 w-[275px] sm:w-[335px] aspect-[4/5]">
+                <Image
+                  src="/images/deepak-portrait-cutout.png"
+                  alt="Deepak Kumar Saroj — Applied AI & Software Systems Engineer"
+                  fill
+                  priority
+                  sizes="(max-width: 768px) 280px, 340px"
+                  className="object-contain object-bottom drop-shadow-[0_24px_34px_rgba(15,23,42,0.22)] select-none"
+                />
+                {/* Soft seamless studio bottom dissolve so shoulders blend cleanly into pedestal */}
+                <div
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#FAF9F6] via-[#FAF9F6]/60 to-transparent"
+                  aria-hidden="true"
+                />
               </div>
-            ))}
+
+              {/* Floating Frosted Glass Badge 1: Top Left */}
+              <motion.div
+                initial={prefersReducedMotion ? false : { opacity: 0, x: -16 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.32, duration: 0.5 }}
+                className="hidden sm:flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl glass-panel absolute top-10 -left-2 z-20 animate-float-slow"
+              >
+                <span className="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center shrink-0">
+                  <Sparkles className="w-4 h-4" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="text-xs font-bold text-slate-900 leading-tight">Applied AI</p>
+                  <p className="font-mono text-[10px] text-slate-500">Tool Calling · RAG · MCP</p>
+                </div>
+              </motion.div>
+
+              {/* Floating Frosted Glass Badge 2: Mid Right */}
+              <motion.div
+                initial={prefersReducedMotion ? false : { opacity: 0, x: 16 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.42, duration: 0.5 }}
+                className="hidden sm:flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl glass-panel absolute top-1/2 -right-3 z-20"
+              >
+                <span className="w-8 h-8 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center shrink-0">
+                  <Cpu className="w-4 h-4" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="text-xs font-bold text-slate-900 leading-tight">Systems &amp; IoT</p>
+                  <p className="font-mono text-[10px] text-slate-500">MQTT · BLE · Android</p>
+                </div>
+              </motion.div>
+
+              {/* Floating Frosted Glass Badge 3: Bottom Left */}
+              <motion.div
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.5, duration: 0.5 }}
+                className="flex items-center gap-2 px-3.5 py-2 rounded-full glass-pill absolute bottom-2 left-1/2 -translate-x-1/2 sm:left-4 sm:translate-x-0 z-20"
+              >
+                <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" aria-hidden="true" />
+                <span className="font-mono text-[11px] font-semibold text-slate-800 whitespace-nowrap">
+                  13/13 Golden Eval Pass
+                </span>
+              </motion.div>
+            </motion.div>
           </motion.div>
-        </div>
-      </div>
-
-      {/* Bottom Metadata Bar */}
-      <div className="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-8 pt-8 mt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] text-slate-400 uppercase tracking-wider">
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-          <span>BASED IN INDIA</span>
-          <span className="text-slate-600">·</span>
-          <span>SIWI</span>
-          <span className="text-slate-600">·</span>
-          <span className="text-slate-200">OPEN TO ENGINEERING ROLES</span>
-        </div>
-
-        <div className="flex items-center gap-4">
-          <a
-            href={PROFILE.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-slate-300 hover:text-[#FF4D29] transition-colors"
-          >
-            <Github className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>GITHUB</span>
-          </a>
-          <a
-            href={PROFILE.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-slate-300 hover:text-[#FF4D29] transition-colors"
-          >
-            <Linkedin className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>LINKEDIN</span>
-          </a>
         </div>
       </div>
     </section>

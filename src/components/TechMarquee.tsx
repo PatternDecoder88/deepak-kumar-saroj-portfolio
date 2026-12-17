@@ -21,24 +21,29 @@ const STACK_ITEMS = [
   "SQL",
 ];
 
+const DOT_COLORS = ["bg-indigo-600", "bg-teal-500", "bg-orange-500"];
+
 export default function TechMarquee() {
   return (
     <div
-      className="relative overflow-hidden border-b border-white/10 bg-[#080809] text-slate-200 py-6 select-none"
+      className="relative overflow-hidden border-b border-slate-200/80 bg-white py-6 select-none"
       aria-label="Core engineering technologies"
     >
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 mb-3">
-        <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#FF4D29]">
-          STACK I SHIP WITH
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 mb-2.5">
+        <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-indigo-700 font-semibold">
+          Core Engineering Stack
         </p>
       </div>
       <div className="flex w-max animate-marquee hover:[animation-play-state:paused]">
         {[...STACK_ITEMS, ...STACK_ITEMS].map((item, idx) => (
           <div key={`${item}-${idx}`} className="flex items-center gap-6 px-4">
-            <span className="font-display text-lg sm:text-xl font-semibold tracking-tight text-slate-200 whitespace-nowrap">
+            <span className="font-display text-base sm:text-lg font-semibold tracking-tight text-slate-800 whitespace-nowrap">
               {item}
             </span>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D29] shrink-0" aria-hidden="true" />
+            <span
+              className={`w-1.5 h-1.5 rounded-full shrink-0 ${DOT_COLORS[idx % DOT_COLORS.length]}`}
+              aria-hidden="true"
+            />
           </div>
         ))}
       </div>

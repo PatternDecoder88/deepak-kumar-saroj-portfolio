@@ -35,14 +35,14 @@ const AGENTS: AgentSpec[] = [
   {
     id: "layout",
     name: "Layout",
-    color: "#FF4D29",
+    color: "#4338CA",
     waypoints: [
-      { x: 14, y: 18 },
-      { x: 42, y: 26 },
-      { x: 24, y: 64 },
-      { x: 14, y: 18 },
+      { x: 12, y: 18 },
+      { x: 38, y: 24 },
+      { x: 20, y: 62 },
+      { x: 12, y: 18 },
     ],
-    duration: 14,
+    duration: 16,
     delay: 0,
   },
   {
@@ -50,39 +50,39 @@ const AGENTS: AgentSpec[] = [
     name: "Type",
     color: "#0D9488",
     waypoints: [
-      { x: 28, y: 34 },
-      { x: 16, y: 48 },
-      { x: 52, y: 22 },
-      { x: 28, y: 34 },
+      { x: 26, y: 34 },
+      { x: 14, y: 50 },
+      { x: 48, y: 20 },
+      { x: 26, y: 34 },
     ],
-    duration: 16,
-    delay: 0.6,
+    duration: 18,
+    delay: 0.7,
   },
   {
     id: "ai-ops",
     name: "AI-Ops",
-    color: "#0284C7",
+    color: "#2563EB",
     waypoints: [
-      { x: 76, y: 24 },
-      { x: 64, y: 52 },
-      { x: 84, y: 44 },
-      { x: 76, y: 24 },
+      { x: 78, y: 22 },
+      { x: 66, y: 52 },
+      { x: 86, y: 42 },
+      { x: 78, y: 22 },
     ],
-    duration: 15,
-    delay: 1.1,
+    duration: 17,
+    delay: 1.2,
   },
   {
     id: "backend",
     name: "Backend",
-    color: "#D97706",
+    color: "#EA580C",
     waypoints: [
-      { x: 68, y: 72 },
-      { x: 38, y: 76 },
-      { x: 74, y: 36 },
-      { x: 68, y: 72 },
+      { x: 70, y: 74 },
+      { x: 40, y: 76 },
+      { x: 76, y: 34 },
+      { x: 70, y: 74 },
     ],
-    duration: 18,
-    delay: 0.3,
+    duration: 19,
+    delay: 0.4,
   },
   {
     id: "rag",
@@ -90,51 +90,25 @@ const AGENTS: AgentSpec[] = [
     color: "#7C3AED",
     waypoints: [
       { x: 86, y: 68 },
-      { x: 56, y: 30 },
-      { x: 78, y: 78 },
+      { x: 58, y: 28 },
+      { x: 80, y: 78 },
       { x: 86, y: 68 },
     ],
-    duration: 17,
-    delay: 1.5,
+    duration: 18.5,
+    delay: 1.6,
   },
   {
     id: "mcp",
     name: "MCP",
     color: "#059669",
     waypoints: [
-      { x: 18, y: 78 },
+      { x: 16, y: 78 },
       { x: 46, y: 66 },
-      { x: 26, y: 30 },
-      { x: 18, y: 78 },
+      { x: 24, y: 28 },
+      { x: 16, y: 78 },
     ],
-    duration: 19,
+    duration: 21,
     delay: 0.9,
-  },
-  {
-    id: "mobile",
-    name: "Mobile",
-    color: "#E11D48",
-    waypoints: [
-      { x: 54, y: 16 },
-      { x: 82, y: 28 },
-      { x: 48, y: 54 },
-      { x: 54, y: 16 },
-    ],
-    duration: 16.5,
-    delay: 1.8,
-  },
-  {
-    id: "iot",
-    name: "IoT",
-    color: "#4F46E5",
-    waypoints: [
-      { x: 34, y: 82 },
-      { x: 62, y: 60 },
-      { x: 84, y: 54 },
-      { x: 34, y: 82 },
-    ],
-    duration: 20,
-    delay: 0.4,
   },
 ];
 
@@ -142,7 +116,7 @@ function AgentCursor({ agent, cycle }: { agent: AgentSpec; cycle: number }) {
   return (
     <motion.div
       key={`${agent.id}-${cycle}`}
-      className="fixed top-0 left-0 pointer-events-none z-40 hidden md:flex items-start gap-1 select-none"
+      className="fixed top-0 left-0 pointer-events-none z-40 hidden lg:flex items-start gap-1 select-none"
       initial={{
         left: `${agent.waypoints[0].x}vw`,
         top: `${agent.waypoints[0].y}vh`,
@@ -152,7 +126,7 @@ function AgentCursor({ agent, cycle }: { agent: AgentSpec; cycle: number }) {
       animate={{
         left: agent.waypoints.map((w) => `${w.x}vw`),
         top: agent.waypoints.map((w) => `${w.y}vh`),
-        opacity: [0, 0.92, 0.92, 0.88],
+        opacity: [0, 0.85, 0.85, 0.8],
         scale: 1,
       }}
       transition={{
@@ -174,7 +148,7 @@ function AgentCursor({ agent, cycle }: { agent: AgentSpec; cycle: number }) {
           d="M2 2L7.2 15.6L9.4 10.2L15 8.2L2 2Z"
           fill={agent.color}
           stroke="#FFFFFF"
-          strokeWidth="1.4"
+          strokeWidth="1.5"
           strokeLinejoin="round"
         />
       </svg>
@@ -217,26 +191,25 @@ export default function AgenticBuildLayer({ children }: { children: React.ReactN
     <AgenticContext.Provider value={value}>
       {children}
 
-      {/* Live Multi-Agent Collaborative Cursors (desktop, non-blocking) */}
       {agentsEnabled &&
         AGENTS.map((agent) => (
           <AgentCursor key={agent.id} agent={agent} cycle={buildCycle} />
         ))}
 
-      {/* Floating Bottom-Center Agentic Control Pill */}
+      {/* Frosted Light-Glass Floating Agentic Control Pill */}
       <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 pointer-events-auto">
-        <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0B1526]/92 backdrop-blur-md border border-white/15 shadow-elevated text-white font-mono text-[11px]">
-          <span className="inline-flex items-center gap-1.5 pr-2 border-r border-white/15">
+        <div className="glass-nav flex items-center gap-2 px-3 py-1.5 rounded-full text-slate-800 font-mono text-[11px]">
+          <span className="inline-flex items-center gap-1.5 pr-2 border-r border-slate-200">
             <span
               className={`w-2 h-2 rounded-full ${
-                agentsEnabled ? "bg-[#FF4D29] animate-pulse" : "bg-slate-500"
+                agentsEnabled ? "bg-emerald-500 animate-pulse" : "bg-slate-400"
               }`}
               aria-hidden="true"
             />
-            <span className="hidden sm:inline text-slate-200">
+            <span className="hidden sm:inline font-medium text-slate-700">
               {agentsEnabled ? `${AGENTS.length} AGENTS LIVE` : "AGENTS PAUSED"}
             </span>
-            <span className="sm:hidden text-slate-200">
+            <span className="sm:hidden font-medium text-slate-700">
               {agentsEnabled ? `${AGENTS.length} LIVE` : "PAUSED"}
             </span>
           </span>
@@ -247,8 +220,8 @@ export default function AgenticBuildLayer({ children }: { children: React.ReactN
             aria-pressed={agentsEnabled}
             className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full transition-colors font-semibold ${
               agentsEnabled
-                ? "bg-[#FF4D29] text-white hover:bg-[#e63e1c]"
-                : "bg-white/10 text-slate-300 hover:bg-white/20"
+                ? "bg-indigo-700 text-white hover:bg-indigo-800"
+                : "bg-slate-100 text-slate-600 hover:bg-slate-200"
             }`}
           >
             <Sparkles className="w-3 h-3" aria-hidden="true" />
@@ -258,9 +231,9 @@ export default function AgenticBuildLayer({ children }: { children: React.ReactN
           <button
             type="button"
             onClick={replayBuild}
-            title="Replay agentic section assembly"
-            aria-label="Replay agentic section assembly"
-            className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-white/10 text-slate-200 hover:bg-teal-accent hover:text-white transition-colors"
+            title="Replay section assembly"
+            aria-label="Replay section assembly"
+            className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-slate-100 text-slate-700 hover:bg-teal-600 hover:text-white transition-colors"
           >
             <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
