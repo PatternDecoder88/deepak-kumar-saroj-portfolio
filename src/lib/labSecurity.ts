@@ -1,12 +1,40 @@
 const WINDOW_MS = 60_000;
 const MAX_REQUESTS_PER_WINDOW = 25;
+const MAX_TRACKED_KEYS = 2_000;
 const requestLog = new Map<string, number[]>();
+
+/**
+ * NOTE: This is a best-effort, per-instance in-memory rate limiter.
+ * On serverless platforms (e.g., Vercel), state is NOT shared across
+ * parallel instances or cold starts. For strict production-wide rate
+ * limiting, configure Vercel Firewall rules or Upstash Redis.
+ */
+function pruneExpired(now: number) {
+  requestLog.forEach((timestamps, key) => {
+    const fresh = timestamps.filter((ts) => now - ts < WINDOW_MS);
+    if (fresh.length === 0) {
+      requestLog.delete(key);
+    } else if (fresh.length !== timestamps.length) {
+      requestLog.set(key, fresh);
+    }
+  });
+}
 
 export function checkRateLimit(clientKey: string): {
   allowed: boolean;
   remaining: number;
 } {
   const now = Date.now();
+
+  if (requestLog.size >= MAX_TRACKED_KEYS) {
+    pruneExpired(now);
+    // Evict oldest insertion if still at capacity
+    if (requestLog.size >= MAX_TRACKED_KEYS) {
+      const oldestKey = requestLog.keys().next().value;
+      if (oldestKey !== undefined) requestLog.delete(oldestKey);
+    }
+  }
+
   const timestamps = (requestLog.get(clientKey) || []).filter(
     (ts) => now - ts < WINDOW_MS
   );
@@ -24,13 +52,15 @@ export function checkRateLimit(clientKey: string): {
   };
 }
 
-export function sanitizeUserQuery(raw: unknown): {
-  ok: true;
-  query: string;
-} | {
-  ok: false;
-  error: string;
-} {
+export function sanitizeUserQuery(raw: unknown):
+  | {
+      ok: true;
+      query: string;
+    }
+  | {
+      ok: false;
+      error: string;
+    } {
   if (typeof raw !== "string") {
     return { ok: false, error: "Query must be a plain text string." };
   }
